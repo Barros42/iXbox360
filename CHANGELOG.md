@@ -21,6 +21,8 @@ O número da versão aparece ao lado do nome do app, na primeira linha do log e 
 **Mudanças**
 
 - Com a janela estreita, o botão **Desconectar** da aba FTP mostra só o ícone, para os outros botões caberem inteiros.
+- O iso2god, o exploit e o Bad Avatar HDD agora vêm no repositório, em `Dependencias/`: é só clonar e rodar o `./build.sh`. O que o Xbox 360 grava no pendrive ao usar o exploit (logs, screenshots, o MAC do console) fica fora do GitHub. A origem e a licença de cada um estão em `Dependencias/README.md`.
+- O projeto tem um site: [barros42.github.io/iXbox360](https://barros42.github.io/iXbox360/).
 
 ## 2.7.0 — 5 de dezembro de 2026
 

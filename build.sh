@@ -1,6 +1,6 @@
 #!/bin/zsh
 # Compila o iXbox360.app na pasta de cima.
-# As dependências ficam em Dependencias/<nome>_<versão>/ (não vão para o repositório) e vão dentro do app:
+# As dependências vêm no repositório, em Dependencias/<nome>_<versão>/ (veja Dependencias/README.md), e vão dentro do app:
 #   iso2god_1.8.0/iso2god  (ISO2GOD_BIN)    → Contents/Helpers/iso2god              o iso2god-rs
 #   bad_avatar_1.3/        (EXPLOIT_DIR)    → Contents/Resources/Exploit            o exploit ABadAvatar (disco externo)
 #   bad_avatar_hdd_1.01/   (BADAVATAR_DIR)  → Contents/Resources/BadAvatarHDD       o ABadAvatarHDD (HD do Xbox 360)

@@ -6,5 +6,12 @@ build/
 .DS_Store
 ._*
 
-# não vão para o repositório: iso2god, exploit e Bad Avatar HDD (cada um baixa o seu)
-Dependencias/
+# Dependencias/ vai para o repositório, menos o que o Xbox 360 grava no pendrive ao usar o exploit:
+# logs, screenshots, bancos do Freestyle, cache do painel e o MAC do console. São dados de quem usou.
+Dependencias/**/Data/Logs/
+Dependencias/**/Data/Databases/
+Dependencias/**/Screenshots/
+Dependencias/**/OriginalMACAddress.bin
+Dependencias/**/ContentCache.pkg
+Dependencias/**/*.log
+Dependencias/**/*.log.last

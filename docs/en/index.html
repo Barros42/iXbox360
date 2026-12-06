@@ -252,8 +252,7 @@
         <ul class="checks">
           <li>A Mac with Apple silicon (M1 or later) and macOS 14 Sonoma or later.</li>
           <li>Xcode Command Line Tools: <code>xcode-select --install</code>.</li>
-          <li><a href="https://github.com/iliazeus/iso2god-rs/releases">iso2god-rs</a>, which converts the ISOs.</li>
-          <li>The exploit package and Bad Avatar HDD are optional and aren't in the repository: you get them separately, depending on your console.</li>
+          <li>iso2god, the exploit and Bad Avatar HDD already come with the repository, in <code>Dependencias/</code>.</li>
         </ul>
       </div>
       <div>
@@ -262,7 +261,7 @@
 <pre><code>git clone https://github.com/Barros42/iXbox360.git
 cd iXbox360</code></pre>
           </li>
-          <li>Put the dependencies in <code>Dependencias/</code>, each in a <code>&lt;name&gt;_&lt;version&gt;</code> folder:
+          <li>The dependencies come with it, in <code>Dependencias/</code>, each in a <code>&lt;name&gt;_&lt;version&gt;</code> folder:
 <pre><code>Dependencias/
 ├── iso2god_1.8.0/iso2god   ← required
 ├── bad_avatar_1.3/         ← exploit (optional)
@@ -270,7 +269,7 @@ cd iXbox360</code></pre>
           </li>
           <li>Build:
 <pre><code>./build.sh</code></pre>
-            <p class="note">The app ends up in <code>../iXbox360.app</code>. Put it in Applications: in other folders, macOS asks for permission after every build. Details and the <code>build.sh</code> variables are in the <a href="https://github.com/Barros42/iXbox360/blob/main/README.en.md#how-to-build">README</a>.</p>
+            <p class="note">The app ends up in <code>../iXbox360.app</code>. Put it in Applications: in other folders, macOS asks for permission after every build. The <code>build.sh</code> variables and how to update the dependencies are in the <a href="https://github.com/Barros42/iXbox360/blob/main/README.en.md#how-to-build">README</a>; where each one comes from, in <a href="https://github.com/Barros42/iXbox360/tree/main/Dependencias">Dependencias</a>.</p>
           </li>
         </ol>
       </div>
@@ -288,6 +287,9 @@ cd iXbox360</code></pre>
         <ul>
           <li><a href="https://github.com/iliazeus/iso2god-rs">iso2god-rs</a>, by iliazeus (MIT license): converts the ISOs to Games on Demand. The app ships with iso2god inside it.</li>
           <li><a href="https://github.com/shutterbug2000/ABadAvatar">ABadAvatar</a>, by shutterbug2000: the exploit Bad Avatar HDD is based on.</li>
+          <li><a href="https://github.com/rain2591/badavatarHDD-rain2591">ABadAvatarHDD</a>, by rain2591: the Bad Avatar HDD that the FTP tab installs on the Xbox 360's hard drive.</li>
+          <li><a href="https://github.com/grimdoomer/Xbox360BadUpdate">BadUpdate</a>, by Grimdoomer, and <a href="https://github.com/Byrom90/XeUnshackle">XeUnshackle</a>, by Byrom90: the basis of the exploit.</li>
+          <li><a href="https://phoenix.xboxunity.net/">Aurora</a>, by the Phoenix team, Freestyle and Dash Launch, which come in the exploit packages.</li>
         </ul>
       </div>
       <div>
@@ -308,7 +310,7 @@ cd iXbox360</code></pre>
   <div class="wrap footer-inner">
     <div>
       <h2>Disclaimer</h2>
-      <p>This project isn't affiliated with Microsoft or with the Aurora, Freestyle, BadUpdate or XeUnshackle teams. Xbox and Xbox 360 are trademarks of Microsoft. The repository includes no exploit and no games: use it with games you own. Formatting erases everything on the drive. Use at your own risk; the software comes with no warranty.</p>
+      <p>This project isn't affiliated with Microsoft or with the Aurora, Freestyle, BadUpdate or XeUnshackle teams. Xbox and Xbox 360 are trademarks of Microsoft. The repository includes no games: use it with games you own. The programs in <code>Dependencias/</code> belong to their authors and follow their terms. Formatting erases everything on the drive. Use at your own risk; the software comes with no warranty.</p>
     </div>
     <ul class="footer-links">
       <li><a href="https://github.com/Barros42/iXbox360">Code on GitHub</a></li>

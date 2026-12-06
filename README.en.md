@@ -109,15 +109,12 @@ The app is available in Brazilian Portuguese, English (US) and Spanish (Spain). 
 
 - A Mac with Apple silicon (M1 or later) and **macOS 14 Sonoma** or later.
 - **Xcode Command Line Tools**, to build: `xcode-select --install`.
-- **iso2god**, which converts the ISOs.
-- **The exploit package** and **Bad Avatar HDD**, optional. They aren't included in this repository: you get them separately, depending on your console.
+
+iso2god, which converts the ISOs, the exploit package and Bad Avatar HDD already come with the repository, in the `Dependencias/` folder.
 
 ## How to build
 
-1. Download this repository (the **Code › Download ZIP** button, or `git clone`).
-2. Put the dependencies in the `Dependencias/` folder, inside the repository. This folder isn't uploaded to GitHub: everyone downloads their own.
-
-   Each dependency goes in a `<name>_<version>` folder, in snake_case:
+1. Download this repository (the **Code › Download ZIP** button, or `git clone`). The dependencies come with it, in the `Dependencias/` folder, each in a `<name>_<version>` folder:
 
    ```
    iXbox360/                      ← this repository
@@ -130,19 +127,9 @@ The app is available in Brazilian Portuguese, English (US) and Spanish (Spain). 
    └── build.sh
    ```
 
-   The number at the end of the name is the package version. To update a dependency, put the new version in a new folder (for example, `iso2god_1.9.0/`). When there's more than one version, `build.sh` uses the highest.
+   What each one is, where it comes from and its license are in [Dependencias/README.md](Dependencias/README.md).
 
-   - **iso2god:** download `iso2god-aarch64-macos` from the [iso2god-rs releases page](https://github.com/iliazeus/iso2god-rs/releases) and put it in `Dependencias/iso2god_<version>/` with the name `iso2god`. To see the version, run `iso2god --version`:
-
-     ```sh
-     mkdir -p Dependencias/iso2god_1.8.0
-     mv ~/Downloads/iso2god-aarch64-macos Dependencias/iso2god_1.8.0/iso2god
-     chmod +x Dependencias/iso2god_1.8.0/iso2god
-     ```
-
-   - **Exploit (`bad_avatar_<version>`)** and **Bad Avatar HDD (`bad_avatar_hdd_<version>`):** the contents of each package, laid out exactly as they go at the root of the drive. Without them, the app asks for the folder when you install.
-
-3. Build:
+2. Build:
 
    ```sh
    ./build.sh
@@ -163,6 +150,20 @@ Example:
 ```sh
 ISO2GOD_BIN=~/bin/iso2god EXPLOIT_DIR=~/Downloads/Exploit ./build.sh
 ```
+
+### Updating the dependencies
+
+The number at the end of the folder name is the package version. To update a dependency, put the new version in a new folder (for example, `iso2god_1.9.0/`). When there's more than one version, `build.sh` uses the highest.
+
+- **iso2god:** download `iso2god-aarch64-macos` from the [iso2god-rs releases page](https://github.com/iliazeus/iso2god-rs/releases) and put it in `Dependencias/iso2god_<version>/` with the name `iso2god`. To see the version, run `iso2god --version`:
+
+  ```sh
+  mkdir -p Dependencias/iso2god_1.9.0
+  mv ~/Downloads/iso2god-aarch64-macos Dependencias/iso2god_1.9.0/iso2god
+  chmod +x Dependencias/iso2god_1.9.0/iso2god
+  ```
+
+- **Exploit (`bad_avatar_<version>`)** and **Bad Avatar HDD (`bad_avatar_hdd_<version>`):** the contents of each package, laid out exactly as they go at the root of the drive. A package copied from a USB drive that has already run on an Xbox 360 carries logs (with gamertag and IP), screenshots and the console's MAC address; `.gitignore` keeps them off GitHub.
 
 ### After building
 
@@ -260,6 +261,7 @@ swiftc -swift-version 5 Sources/Core.swift Sources/Metadata.swift Sources/Langua
 | `Sources/FTPInstall.swift` | Installing a package (Bad Avatar HDD) at the root of an Xbox 360 drive over FTP |
 | `Tests/` | Tests and the fake FTP server |
 | `CHANGELOG.md` | What changed in each version (the version is in `Info.plist`) |
+| `Dependencias/` | iso2god, the exploit and Bad Avatar HDD, which `build.sh` puts inside the app ([what each one is](Dependencias/README.md)) |
 | `build.sh`, `make_icon.swift`, `make_strings.swift`, `Info.plist` | Building the `.app` (`make_strings` generates the `.lproj` folders) |
 
 The project uses neither Xcode nor external packages: only `swiftc` and what already comes with macOS.
@@ -270,6 +272,9 @@ Thanks to the people who made the projects iXbox360 depends on:
 
 - **[iso2god-rs](https://github.com/iliazeus/iso2god-rs)**, by iliazeus (MIT license): converts the ISOs to Games on Demand. The app ships with iso2god inside it.
 - **[ABadAvatar](https://github.com/shutterbug2000/ABadAvatar)**, by shutterbug2000: the exploit that the Bad Avatar HDD installed by the FTP tab is based on.
+- **[ABadAvatarHDD](https://github.com/rain2591/badavatarHDD-rain2591)**, by rain2591: the Bad Avatar HDD that the FTP tab installs on the Xbox 360's hard drive.
+- **[BadUpdate](https://github.com/grimdoomer/Xbox360BadUpdate)**, by Grimdoomer, and **[XeUnshackle](https://github.com/Byrom90/XeUnshackle)**, by Byrom90: the basis of the exploit.
+- **[Aurora](https://phoenix.xboxunity.net/)**, by the Phoenix team, **Freestyle** and **Dash Launch**, which come in the exploit packages.
 
 ## Credits
 
@@ -279,4 +284,4 @@ Thanks to the people who made the projects iXbox360 depends on:
 
 ## Disclaimer
 
-This project isn't affiliated with Microsoft or with the Aurora, Freestyle, BadUpdate or XeUnshackle teams. Xbox and Xbox 360 are trademarks of Microsoft. The repository includes no exploit and no games: use it with games you own. Formatting erases everything on the drive. Use at your own risk; the software comes with no warranty.
+This project isn't affiliated with Microsoft or with the Aurora, Freestyle, BadUpdate or XeUnshackle teams. Xbox and Xbox 360 are trademarks of Microsoft. The repository includes no games: use it with games you own. The programs in `Dependencias/` belong to their authors and follow their terms. Formatting erases everything on the drive. Use at your own risk; the software comes with no warranty.

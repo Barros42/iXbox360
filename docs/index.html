@@ -252,8 +252,7 @@
         <ul class="checks">
           <li>Mac com Apple Silicon (M1 ou mais novo) e macOS 14 Sonoma ou mais novo.</li>
           <li>Ferramentas de linha de comando do Xcode: <code>xcode-select --install</code>.</li>
-          <li><a href="https://github.com/iliazeus/iso2god-rs/releases">iso2god-rs</a>, que converte os ISOs.</li>
-          <li>O pacote do exploit e o Bad Avatar HDD são opcionais e não vêm no repositório: você consegue separadamente, de acordo com o seu console.</li>
+          <li>O iso2god, o exploit e o Bad Avatar HDD já vêm no repositório, em <code>Dependencias/</code>.</li>
         </ul>
       </div>
       <div>
@@ -262,7 +261,7 @@
 <pre><code>git clone https://github.com/Barros42/iXbox360.git
 cd iXbox360</code></pre>
           </li>
-          <li>Ponha as dependências em <code>Dependencias/</code>, cada uma numa pasta <code>&lt;nome&gt;_&lt;versão&gt;</code>:
+          <li>As dependências vêm junto, em <code>Dependencias/</code>, cada uma numa pasta <code>&lt;nome&gt;_&lt;versão&gt;</code>:
 <pre><code>Dependencias/
 ├── iso2god_1.8.0/iso2god   ← obrigatório
 ├── bad_avatar_1.3/         ← exploit (opcional)
@@ -270,7 +269,7 @@ cd iXbox360</code></pre>
           </li>
           <li>Compile:
 <pre><code>./build.sh</code></pre>
-            <p class="note">O app sai em <code>../iXbox360.app</code>. Coloque-o em Aplicativos: em outras pastas, o macOS pede permissão a cada compilação. Detalhes e variáveis do <code>build.sh</code> no <a href="https://github.com/Barros42/iXbox360#como-compilar">README</a>.</p>
+            <p class="note">O app sai em <code>../iXbox360.app</code>. Coloque-o em Aplicativos: em outras pastas, o macOS pede permissão a cada compilação. Variáveis do <code>build.sh</code> e como atualizar as dependências no <a href="https://github.com/Barros42/iXbox360#como-compilar">README</a>; de onde vem cada uma, em <a href="https://github.com/Barros42/iXbox360/tree/main/Dependencias">Dependencias</a>.</p>
           </li>
         </ol>
       </div>
@@ -288,6 +287,9 @@ cd iXbox360</code></pre>
         <ul>
           <li><a href="https://github.com/iliazeus/iso2god-rs">iso2god-rs</a>, de iliazeus (licença MIT): converte os ISOs para Games on Demand. O app leva o iso2god dentro dele.</li>
           <li><a href="https://github.com/shutterbug2000/ABadAvatar">ABadAvatar</a>, de shutterbug2000: o exploit em que se baseia o Bad Avatar HDD.</li>
+          <li><a href="https://github.com/rain2591/badavatarHDD-rain2591">ABadAvatarHDD</a>, de rain2591: o Bad Avatar HDD que a aba FTP instala no HD do Xbox 360.</li>
+          <li><a href="https://github.com/grimdoomer/Xbox360BadUpdate">BadUpdate</a>, de Grimdoomer, e <a href="https://github.com/Byrom90/XeUnshackle">XeUnshackle</a>, de Byrom90: a base do exploit.</li>
+          <li><a href="https://phoenix.xboxunity.net/">Aurora</a>, da equipe Phoenix, o Freestyle e o Dash Launch, que vêm nos pacotes do exploit.</li>
         </ul>
       </div>
       <div>
@@ -308,7 +310,7 @@ cd iXbox360</code></pre>
   <div class="wrap footer-inner">
     <div>
       <h2>Aviso</h2>
-      <p>Este projeto não tem ligação com a Microsoft nem com as equipes do Aurora, do Freestyle, do BadUpdate ou do XeUnshackle. Xbox e Xbox 360 são marcas da Microsoft. O repositório não inclui exploit nem jogos: use com jogos que você tem. Formatar apaga tudo o que está no disco. Use por sua conta e risco; o software vem sem garantia.</p>
+      <p>Este projeto não tem ligação com a Microsoft nem com as equipes do Aurora, do Freestyle, do BadUpdate ou do XeUnshackle. Xbox e Xbox 360 são marcas da Microsoft. O repositório não inclui jogos: use com jogos que você tem. Os programas em <code>Dependencias/</code> são de seus autores e seguem os termos deles. Formatar apaga tudo o que está no disco. Use por sua conta e risco; o software vem sem garantia.</p>
     </div>
     <ul class="footer-links">
       <li><a href="https://github.com/Barros42/iXbox360">Código no GitHub</a></li>

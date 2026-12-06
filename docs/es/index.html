@@ -252,8 +252,7 @@
         <ul class="checks">
           <li>Mac con Apple Silicon (M1 o posterior) y macOS 14 Sonoma o posterior.</li>
           <li>Herramientas de línea de comandos de Xcode: <code>xcode-select --install</code>.</li>
-          <li><a href="https://github.com/iliazeus/iso2god-rs/releases">iso2god-rs</a>, que convierte los ISO.</li>
-          <li>El paquete del exploit y Bad Avatar HDD son opcionales y no vienen en el repositorio: los consigues por separado, según tu consola.</li>
+          <li>iso2god, el exploit y Bad Avatar HDD ya vienen en el repositorio, en <code>Dependencias/</code>.</li>
         </ul>
       </div>
       <div>
@@ -262,7 +261,7 @@
 <pre><code>git clone https://github.com/Barros42/iXbox360.git
 cd iXbox360</code></pre>
           </li>
-          <li>Pon las dependencias en <code>Dependencias/</code>, cada una en una carpeta <code>&lt;nombre&gt;_&lt;versión&gt;</code>:
+          <li>Las dependencias vienen incluidas, en <code>Dependencias/</code>, cada una en una carpeta <code>&lt;nombre&gt;_&lt;versión&gt;</code>:
 <pre><code>Dependencias/
 ├── iso2god_1.8.0/iso2god   ← obligatorio
 ├── bad_avatar_1.3/         ← exploit (opcional)
@@ -270,7 +269,7 @@ cd iXbox360</code></pre>
           </li>
           <li>Compila:
 <pre><code>./build.sh</code></pre>
-            <p class="note">La app queda en <code>../iXbox360.app</code>. Ponla en Aplicaciones: en otras carpetas, macOS pide permiso después de cada compilación. Los detalles y las variables de <code>build.sh</code> están en el <a href="https://github.com/Barros42/iXbox360/blob/main/README.es.md#cómo-compilar">README</a>.</p>
+            <p class="note">La app queda en <code>../iXbox360.app</code>. Ponla en Aplicaciones: en otras carpetas, macOS pide permiso después de cada compilación. Las variables de <code>build.sh</code> y cómo actualizar las dependencias están en el <a href="https://github.com/Barros42/iXbox360/blob/main/README.es.md#cómo-compilar">README</a>; de dónde viene cada una, en <a href="https://github.com/Barros42/iXbox360/tree/main/Dependencias">Dependencias</a>.</p>
           </li>
         </ol>
       </div>
@@ -288,6 +287,9 @@ cd iXbox360</code></pre>
         <ul>
           <li><a href="https://github.com/iliazeus/iso2god-rs">iso2god-rs</a>, de iliazeus (licencia MIT): convierte los ISO a Games on Demand. La app lleva iso2god integrado.</li>
           <li><a href="https://github.com/shutterbug2000/ABadAvatar">ABadAvatar</a>, de shutterbug2000: el exploit en el que se basa Bad Avatar HDD.</li>
+          <li><a href="https://github.com/rain2591/badavatarHDD-rain2591">ABadAvatarHDD</a>, de rain2591: el Bad Avatar HDD que la pestaña FTP instala en el disco duro de la Xbox 360.</li>
+          <li><a href="https://github.com/grimdoomer/Xbox360BadUpdate">BadUpdate</a>, de Grimdoomer, y <a href="https://github.com/Byrom90/XeUnshackle">XeUnshackle</a>, de Byrom90: la base del exploit.</li>
+          <li><a href="https://phoenix.xboxunity.net/">Aurora</a>, del equipo Phoenix, Freestyle y Dash Launch, que vienen en los paquetes del exploit.</li>
         </ul>
       </div>
       <div>
@@ -308,7 +310,7 @@ cd iXbox360</code></pre>
   <div class="wrap footer-inner">
     <div>
       <h2>Aviso</h2>
-      <p>Este proyecto no tiene relación con Microsoft ni con los equipos de Aurora, Freestyle, BadUpdate o XeUnshackle. Xbox y Xbox 360 son marcas de Microsoft. El repositorio no incluye exploits ni juegos: úsalo con juegos que sean tuyos. Formatear borra todo lo que hay en el disco. Úsalo bajo tu propia responsabilidad; el software se ofrece sin garantía.</p>
+      <p>Este proyecto no tiene relación con Microsoft ni con los equipos de Aurora, Freestyle, BadUpdate o XeUnshackle. Xbox y Xbox 360 son marcas de Microsoft. El repositorio no incluye juegos: úsalo con juegos que sean tuyos. Los programas de <code>Dependencias/</code> son de sus autores y siguen sus condiciones. Formatear borra todo lo que hay en el disco. Úsalo bajo tu propia responsabilidad; el software se ofrece sin garantía.</p>
     </div>
     <ul class="footer-links">
       <li><a href="https://github.com/Barros42/iXbox360">Código en GitHub</a></li>

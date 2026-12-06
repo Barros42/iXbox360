@@ -1,0 +1,4 @@
+AutoStartDelay=0
+PlayVideo=0
+ShowKeys=0
+VideoVolume=0
