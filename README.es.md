@@ -163,7 +163,7 @@ El número del final del nombre de la carpeta es la versión del paquete. Para a
   chmod +x Dependencias/iso2god_1.9.0/iso2god
   ```
 
-- **Exploit (`bad_avatar_<versión>`)** y **Bad Avatar HDD (`bad_avatar_hdd_<versión>`):** el contenido de cada paquete, tal como va en la raíz del disco. Un paquete copiado de un pendrive que ya se ha usado en la Xbox 360 trae logs (con gamertag e IP), capturas y la MAC de la consola; el `.gitignore` los deja fuera de GitHub.
+- **Exploit (`bad_avatar_<versión>`)** y **Bad Avatar HDD (`bad_avatar_hdd_<versión>`):** el contenido de cada paquete, tal como va en la raíz del disco.
 
 ### Después de compilar
 

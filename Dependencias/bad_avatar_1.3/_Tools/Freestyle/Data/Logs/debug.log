@@ -1,0 +1,255 @@
+13:32:08.648|TimerManager|F9000000|Init Timer Manager
+13:32:08.649|StorageDeviceMonitor|F9000000|Storage Device Monitor Constructor
+13:32:08.649|DrivesManager|F9000000|Mounting Flash:
+13:32:08.659|CThread|F9000004|This thread is named [TimerManager]
+13:32:08.659|DrivesManager|F9000000|Mounting Results:  \??\Flash:, \SystemRoot - serial: CE2BA4DBC2328133658FA55D263F8C3BE485A28B - DeviceId: ffffffff
+13:32:08.659|DrivesManager|F9000000|Mounting OnBoardMU:
+13:32:08.676|DrivesManager|F9000000|Mounting Results:  \??\OnBoardMU:, \Device\BuiltInMuUsb\Storage - serial: 840F8A9DDE3D7338E8E574FBB726702723403524 - DeviceId: 00000004
+13:32:08.676|DrivesManager|F9000000|Mounting Dvd:
+13:32:08.677|DrivesManager|F9000000|Failed Mounting Dvd:
+13:32:08.677|DrivesManager|F9000000|Mounting Hdd1:
+13:32:08.692|DrivesManager|F9000000|Mounting Results:  \??\Hdd1:, \Device\Harddisk0\Partition1 - serial: 33533633424A4630334334373235202020202020 - DeviceId: 00000001
+13:32:08.692|DrivesManager|F9000000|Mounting Hdd0:
+13:32:08.692|DrivesManager|F9000000|Failed Mounting Hdd0:
+13:32:08.692|DrivesManager|F9000000|Mounting HddX:
+13:32:08.710|DrivesManager|F9000000|Mounting Results:  \??\HddX:, \Device\Harddisk0\SystemPartition - serial: 319BBA6597D7D143FC320E3B487D8D881B328317 - DeviceId: ffffffff
+13:32:08.710|DrivesManager|F9000000|Mounting SysExt:
+13:32:08.726|DrivesManager|F9000000|Mounting Results:  \??\SysExt:, \sep - serial: 151C7FF6D5329C2973701F9804B5C29620202020 - DeviceId: ffffffff
+13:32:08.726|DrivesManager|F9000000|Mounting Memunit0:
+13:32:08.726|DrivesManager|F9000000|Failed Mounting Memunit0:
+13:32:08.726|DrivesManager|F9000000|Mounting Memunit1:
+13:32:08.726|DrivesManager|F9000000|Failed Mounting Memunit1:
+13:32:08.726|DrivesManager|F9000000|Mounting Usb0:
+13:32:08.726|DrivesManager|F9000000|Failed Mounting Usb0:
+13:32:08.726|DrivesManager|F9000000|Mounting Usb1:
+13:32:08.726|DrivesManager|F9000000|Failed Mounting Usb1:
+13:32:08.726|DrivesManager|F9000000|Mounting Usb2:
+13:32:08.726|DrivesManager|F9000000|Failed Mounting Usb2:
+13:32:08.726|DrivesManager|F9000000|Mounting HdDvdPlayer:
+13:32:08.726|DrivesManager|F9000000|Failed Mounting HdDvdPlayer:
+13:32:08.726|DrivesManager|F9000000|Mounting HdDvdStorage:
+13:32:08.726|DrivesManager|F9000000|Failed Mounting HdDvdStorage:
+13:32:08.726|DrivesManager|F9000000|Mounting Transfercable:
+13:32:08.726|DrivesManager|F9000000|Failed Mounting Transfercable:
+13:32:08.726|DrivesManager|F9000000|Mounting TransfercableXbox1:
+13:32:08.726|DrivesManager|F9000000|Failed Mounting TransfercableXbox1:
+13:32:08.726|DrivesManager|F9000000|Mounting USBMU0:
+13:32:08.726|DrivesManager|F9000000|Failed Mounting USBMU0:
+13:32:08.726|DrivesManager|F9000000|Mounting USBMU1:
+13:32:08.726|DrivesManager|F9000000|Failed Mounting USBMU1:
+13:32:08.726|DrivesManager|F9000000|Mounting USBMU2:
+13:32:08.726|DrivesManager|F9000000|Failed Mounting USBMU2:
+13:32:08.726|DrivesManager|F9000000|Mounting USBMUCache0:
+13:32:08.726|DrivesManager|F9000000|Failed Mounting USBMUCache0:
+13:32:08.726|DrivesManager|F9000000|Mounting USBMUCache1:
+13:32:08.726|DrivesManager|F9000000|Failed Mounting USBMUCache1:
+13:32:08.727|DrivesManager|F9000000|Mounting USBMUCache2:
+13:32:08.727|DrivesManager|F9000000|Failed Mounting USBMUCache2:
+13:32:08.727|DrivesManager|F9000000|Mounting ConX:
+13:32:08.727|DrivesManager|F9000000|Failed Mounting ConX:
+13:32:08.727|FSDSql|F9000000|In Constructor
+13:32:08.775|FSDSql|F9000000|version is 0
+13:32:08.775|FSDSql|F9000000|version of Settings schema is 8
+13:32:08.775|FSDSql|F9000000|settings cache size is 20000
+13:32:08.776|FSDSql|F9000000|main cache size is 20000
+13:32:08.776|FSDSql|F9000000|temp_store is 2
+13:32:08.776|FSDSql|F9000000|temp_store is 2
+13:32:08.776|KompexSQLiteStatement|F9000000|FAILED TO PREPARE: SELECT version FROM schemaVersion
+13:32:08.776|FSDSql|F9000000|schemaVersion table not there
+13:32:08.867|FSDSql|F9000000|DELETED CONTENT
+13:32:08.870|PluginLoader|F9000000|Initializing Plugin
+13:32:09.265|NotificationMonitor|F9000004|Sign In Event has been triggered.
+13:32:09.566|NotificationMonitor|F9000004|DVD Event has been triggered.
+13:32:09.810|Settings|F9000000|Reading Settings from DB
+13:32:09.815|Settings|F9000000|DoSaveSettings
+13:32:09.820|KompexSQLiteStatement|F9000000|Step returned 19
+13:32:09.821|main|F9000000|FirstRun(false)
+13:32:09.946|VersionManager|F9000000|VersionManager Activated
+13:32:09.946|VersionManager|F9000000|Extracting From Compressed Skin
+13:32:10.066|FreestyleApp|F9000000|********************************************************************************
+13:32:10.066|FreestyleApp|F9000000|*********       Dash version: 3.0b Rev780
+13:32:10.066|FreestyleApp|F9000000|*********       Skin version: 3.0b Rev780
+13:32:10.066|FreestyleApp|F9000000|*********       Plugin version: 3.0b Rev801
+13:32:10.066|FreestyleApp|F9000000|*********       Kernel version: 2.0.17559.0
+13:32:10.066|FreestyleApp|F9000000|********************************************************************************
+13:32:10.066|CFreestyleApp|F9000000|Loading Skin File:  Main.Xur
+13:32:10.067|SkinManager|F9000000|Try to load skin : Default.xzp
+13:32:10.067|Settings|F9000000|DoSaveSettings
+13:32:10.096|KompexSQLiteStatement|F9000000|Step returned 19
+13:32:10.097|SkinManager|F9000000|Scanning game:\Skins\* for skins
+13:32:10.099|SkinManager|F9000000|Extracting Visual XML files
+13:32:10.099|SkinManager|F9000000|Reading VisualList.xml
+13:32:10.099|SkinManager|F9000000|Path: XML\BlueVisual.xml
+13:32:10.099|SkinManager|F9000000|TempPath: game:\Data\Skins\Default.xzp\XML\BlueVisual.xml
+13:32:10.099|SkinManager|F9000000|Reading VisualList.xml
+13:32:10.099|SkinManager|F9000000|Path: XML\DarkGreyVisual.xml
+13:32:10.099|SkinManager|F9000000|TempPath: game:\Data\Skins\Default.xzp\XML\DarkGreyVisual.xml
+13:32:10.099|SkinManager|F9000000|Reading VisualList.xml
+13:32:10.099|SkinManager|F9000000|Path: XML\GreenVisual.xml
+13:32:10.099|SkinManager|F9000000|TempPath: game:\Data\Skins\Default.xzp\XML\GreenVisual.xml
+13:32:10.099|SkinManager|F9000000|Reading VisualList.xml
+13:32:10.099|SkinManager|F9000000|Path: XML\F3Visual.xml
+13:32:10.099|SkinManager|F9000000|TempPath: game:\Data\Skins\Default.xzp\XML\F3Visual.xml
+13:32:10.099|SkinManager|F9000000|Reading VisualList.xml
+13:32:10.099|SkinManager|F9000000|Path: XML\LightGreyVisual.xml
+13:32:10.099|SkinManager|F9000000|TempPath: game:\Data\Skins\Default.xzp\XML\LightGreyVisual.xml
+13:32:10.099|SkinManager|F9000000|Reading VisualList.xml
+13:32:10.099|SkinManager|F9000000|Path: XML\OrangeVisual.xml
+13:32:10.099|SkinManager|F9000000|TempPath: game:\Data\Skins\Default.xzp\XML\OrangeVisual.xml
+13:32:10.099|SkinManager|F9000000|Reading VisualList.xml
+13:32:10.100|SkinManager|F9000000|Path: XML\RedVisual.xml
+13:32:10.100|SkinManager|F9000000|TempPath: game:\Data\Skins\Default.xzp\XML\RedVisual.xml
+13:32:10.100|SkinManager|F9000000|Reading VisualList.xml
+13:32:10.100|SkinManager|F9000000|Path: XML\BlackVisual.xml
+13:32:10.100|SkinManager|F9000000|TempPath: game:\Data\Skins\Default.xzp\XML\BlackVisual.xml
+13:32:10.100|SkinManager|F9000000|Reading VisualList.xml
+13:32:10.100|SkinManager|F9000000|Path: XML\KinectVisual.xml
+13:32:10.100|SkinManager|F9000000|TempPath: game:\Data\Skins\Default.xzp\XML\KinectVisual.xml
+13:32:10.100|SkinManager|F9000000|Reading VisualList.xml
+13:32:10.100|SkinManager|F9000000|Path: XML\KinectBlueVisual.xml
+13:32:10.100|SkinManager|F9000000|TempPath: game:\Data\Skins\Default.xzp\XML\KinectBlueVisual.xml
+13:32:10.145|SkinManager|F9000000|Setting Variables Compressed
+13:32:10.146|SkinManager|F9000000|Setting active Skin
+13:32:10.212|NotificationMonitor|F9000004|Kinect State Event has been triggered.
+13:32:10.212|KinectMonitor|F9000004|Kinnect Ready...
+13:32:10.797|SkinManager|F9000000|Loading no default font memory://40200030,2ef2b1a#Font/ERASBD.TTF as ConsoleFonts
+13:32:10.797|SkinManager|F9000000|loading memory://40200030,2ef2b1a#skin.xur as default skin
+13:32:10.825|SkinManager|F9000000|loading memory://40200030,2ef2b1a# SplashScreen.xur as default scene
+13:32:10.836|CThread|F9000028|This thread is named [ContentManager]
+13:32:10.868|LoadingEngine|F9000024|Time:  0.04
+13:32:11.147|TabManager|F9000000|Loading config from game:\Data\Skins\Default.xzp\Settings\MenuSettings.xml
+13:32:15.435|NetworkMonitor|F900002C|Network Changed
+13:32:15.435|NetMonitor|F900002C|Final IP: 192.168.1.40
+13:32:15.435|NetMonitor|F900002C|Network initialized successfully!
+13:32:15.435|HTTPDownloader|F900002C|HTTP Downloader Resumed
+13:32:15.435|FTPServer|F900002C|XNetGetTitleXnAddr returned 192.168.1.40
+13:32:15.456|CThread|F900005C|This thread is named [FTP Server]
+13:32:15.456|CThread|F9000058|This thread is named [HTTPClient]
+13:32:15.456|CThread|F9000054|This thread is named [HTTPWorker]
+13:32:15.456|CThread|F9000050|This thread is named [HTTPWorker]
+13:32:15.456|CThread|F900004C|This thread is named [HTTPWorker]
+13:32:15.456|CThread|F9000048|This thread is named [HTTPWorker]
+13:32:15.490|NTP|F900002C|Starting Thread
+13:32:15.491|NTP|F900002C|Thread Created
+13:32:15.491|NTP|F9000060|NTP Thread Work Begun
+13:32:15.491|NTP|F9000060|CurSysTime from 1600
+13:32:15.491|NTP|F9000060|01 db aa 36 1e 8a 7d 30
+13:32:15.491|NTP|F9000060|300 year is
+13:32:15.491|NTP|F9000060|01 4f 37 3b fd e0 40 00
+13:32:15.491|NTP|F9000060|CurSysTime from 1900
+13:32:15.491|NTP|F9000060|00 8c 72 fa 20 aa 3d 30
+13:32:15.491|NTP|F9000060|Waiting for dns...
+13:32:15.507|NTP|F9000060|DNS OK
+13:32:15.507|NTP|F9000060|Connected
+13:32:15.513|NTP|F9000060|Final Set from 1900
+13:32:15.514|NTP|F9000060|00 8c 72 fa 20 5f 51 80
+13:32:15.514|NTP|F9000060|Final Set from 1600
+13:32:15.514|NTP|F9000060|01 db aa 36 1e 3f 91 80
+13:32:15.000|NTP|F9000060|SET RESULT : 00000000
+13:32:15.000|NTP|F9000060|NTP Thread Work Complete
+13:32:15.078|LoadingEngine|F9000024|SplashScreen:  4.75
+13:32:15.078|DVDMonitor|F9000024|Starting Thread
+13:32:15.078|DVDMonitor|F9000024|Thread Created
+13:32:15.078|DVDMonitor|F9000060|DVDMonitor Thread Work Begun
+13:32:15.078|DVDMonitor|F9000060|Attempting to force first trigger
+13:32:15.078|LoadingThread|F900002C|Thread Started
+13:32:15.078|DVDMonitor|F9000060|Notify NO DVD
+13:32:15.078|DVDMonitor|F9000060|Notify NO DVD
+13:32:15.078|LoadingThread|F900002C|Loaded ContentList
+13:32:15.078|DVDMonitor|F9000060|Force First Trigger Completed Successfully
+13:32:15.078|LoadingThread|F900002C|Thread Finished
+13:32:15.078|DVDMonitor|F9000060|DVDMonitor Thread Work Complete
+13:32:15.103|SkinXMLReader|F9000000|Configurable Scene:   InstanceID:  [CustomBackdrop] - ClassName:  [ScnCanvasPresenter]
+13:32:15.103|CanvasPresenter|F9000000|Background B Path: Images\Backgrounds\Stages\stage5.png
+13:32:15.103|CanvasPresenter|F9000000|Has BackgroundA Present: Skin Default
+13:32:15.103|CanvasPresenter|F9000000|Has BackgroundB Present: Skin Default
+13:32:15.104|SkinXMLReader|F9000000|Configurable Scene:   InstanceID:  [CustomBackdrop] - ClassName:  [ScnCanvasPresenter]
+13:32:15.104|CanvasPresenter|F9000000|Background B Path: Images\Backgrounds\Stages\stage5.png
+13:32:15.104|CanvasPresenter|F9000000|Has BackgroundA Present: Skin Default
+13:32:15.104|CanvasPresenter|F9000000|Has BackgroundB Present: Skin Default
+13:32:15.104|SkinXMLReader|F9000000|Configurable Scene:   InstanceID:  [WeatherPopup] - ClassName:  [ScnPopup]
+13:32:15.104|SkinXMLReader|F9000000|Configurable Scene:   InstanceID:  [ProfileScene] - ClassName:  [ScnProfile]
+13:32:15.106|ScnProfileDEBUG|F9000000|Texture failed to load missing recent icon properly
+13:32:15.106|ScnProfile|F9000000|Notified of profile change... THIS:  43D3BBF0
+13:32:15.106|ScnProfile|F9000000|Hiding Profile Scene.  HIDEMODE: 1
+13:32:15.106|ScnProfile|F9000000|Notified of profile change... completed
+13:32:15.106|SignInMonitor|F9000000|SignIn Monitor Constructor
+13:32:15.106|SkinXMLReader|F9000000|Configurable Scene:   InstanceID:  [CustomMenuItem] - ClassName:  [ScnTabPresenter]
+13:32:15.106|SkinXMLReader|F9000000|Configurable Scene:   InstanceID:  [CustomMenuItem] - ClassName:  [ScnTabPresenter]
+13:32:15.107|SkinXMLReader|F9000000|Configurable Scene:   InstanceID:  [CustomMenuItem] - ClassName:  [ScnTabPresenter]
+13:32:15.107|SkinXMLReader|F9000000|Configurable Scene:   InstanceID:  [CustomMenuItem] - ClassName:  [ScnTabPresenter]
+13:32:15.107|SkinXMLReader|F9000000|Configurable Scene:   InstanceID:  [CustomMenuItem] - ClassName:  [ScnTabPresenter]
+13:32:15.107|SkinXMLReader|F9000000|Configurable Scene:   InstanceID:  [CustomMenuItem] - ClassName:  [ScnTabPresenter]
+13:32:15.108|SkinXMLReader|F9000000|Configurable Scene:   InstanceID:  [CustomMenuItem] - ClassName:  [ScnTabPresenter]
+13:32:15.109|SkinXMLReader|F9000000|Configurable Scene:   InstanceID:  [CustomMenuItem] - ClassName:  [ScnTabPresenter]
+13:32:15.109|SkinXMLReader|F9000000|Configurable Scene:   InstanceID:  [CustomMenuItem] - ClassName:  [ScnTabPresenter]
+13:32:15.109|SkinXMLReader|F9000000|Configurable Scene:   InstanceID:  [CustomMenuItem] - ClassName:  [ScnTabPresenter]
+13:32:15.109|SkinXMLReader|F9000000|Configurable Scene:   InstanceID:  [CustomMenuItem] - ClassName:  [ScnTabPresenter]
+13:32:15.109|SkinXMLReader|F9000000|Configurable Scene:   InstanceID:  [CustomMenuItem] - ClassName:  [ScnTabPresenter]
+13:32:15.110|SkinXMLReader|F9000000|Configurable Scene:   InstanceID:  [CustomMenuItem] - ClassName:  [ScnTabPresenter]
+13:32:15.110|SkinXMLReader|F9000000|Configurable Scene:   InstanceID:  [CustomMenuItem] - ClassName:  [ScnTabPresenter]
+13:32:15.110|SkinXMLReader|F9000000|Configurable Scene:   InstanceID:  [CustomMenuItem] - ClassName:  [ScnTabPresenter]
+13:32:15.110|ScnMain|F9000000|CScnMain::OnInit
+13:32:15.110|Test|F9000000|System Link Patch Inactive
+13:32:15.110|ScnMain|F9000000|Plugin Loaded
+13:32:15.111|DVDMonitor|F9000000|Starting Thread
+13:32:15.111|DVDMonitor|F9000000|Thread Created
+13:32:15.111|DVDMonitor|F9000060|DVDMonitor Thread Work Begun
+13:32:15.111|DVDMonitor|F9000060|Attempting to force first trigger
+13:32:15.111|DVDMonitor|F9000060|Notify NO DVD
+13:32:15.111|SkinXMLReader|F9000000|Configurable Scene:   InstanceID:  [ProfileScene] - ClassName:  [ScnProfile]
+13:32:15.111|DVDMonitor|F9000060|Notify NO DVD
+13:32:15.111|DVDMonitor|F9000060|Force First Trigger Completed Successfully
+13:32:15.111|DVDMonitor|F9000060|DVDMonitor Thread Work Complete
+13:32:15.116|ScnProfileDEBUG|F9000000|Texture failed to load missing recent icon properly
+13:32:15.116|ScnProfile|F9000000|Notified of profile change... THIS:  43D6F8C0
+13:32:15.116|ScnProfile|F9000000|Hiding Profile Scene.  HIDEMODE: 1
+13:32:15.116|ScnProfile|F9000000|Notified of profile change... completed
+13:32:15.117|SkinXMLReader|F9000000|Configurable Scene:   InstanceID:  [CustomMenuItem] - ClassName:  [ScnTabPresenter]
+13:32:15.117|SkinXMLReader|F9000000|Configurable Scene:   InstanceID:  [AvatarScene] - ClassName:  [ScnAvatar]
+13:32:15.555|AvatarRenderer|F9000000|Player is not signed in or does not have an avatar created
+13:32:15.556|AvatarMonitor|F9000000|Avatar Monitor Constructor
+13:32:15.556|ScnMain|F9000000|CScnMain::OnInit
+13:32:15.556|Test|F9000000|System Link Patch Inactive
+13:32:15.556|ScnMain|F9000000|Plugin Loaded
+13:32:15.556|DVDMonitor|F9000000|Starting Thread
+13:32:15.556|DVDMonitor|F9000000|Thread Created
+13:32:15.556|DVDMonitor|F9000060|DVDMonitor Thread Work Begun
+13:32:15.556|DVDMonitor|F9000060|Attempting to force first trigger
+13:32:15.556|ScnSysInfo|F9000000|CScnSysInfo::OnInit v2
+13:32:15.556|DVDMonitor|F9000060|Notify NO DVD
+13:32:15.557|SkinXMLReader|F9000000|Configurable Scene:   InstanceID:  [BottomStatsBar] - ClassName:  [ScnSysInfo]
+13:32:15.557|ScnSysInfo|F9000000|CScnSysInfo::InitializeChildren
+13:32:15.557|ScnSysInfo|F9000000|Get Space for Hdd1:
+13:32:15.557|ScnSysInfo|F9000000|Get Space for OnBoardMU:
+13:32:15.557|ScnSysInfo|F9000000|Get Space for Usb0:
+13:32:15.557|ScnSysInfo|F9000000|Get Space for Usb1:
+13:32:15.557|ScnSysInfo|F9000000|CScnSysInfo::OnInit v2
+13:32:15.557|DVDMonitor|F9000060|Notify NO DVD
+13:32:15.557|SkinXMLReader|F9000000|Configurable Scene:   InstanceID:  [TopStatsBar] - ClassName:  [ScnSysInfo]
+13:32:15.557|ScnSysInfo|F9000000|CScnSysInfo::InitializeChildren
+13:32:15.558|ScnSysInfo|F9000000|Get Space for Hdd1:
+13:32:15.558|ScnSysInfo|F9000000|Get Space for OnBoardMU:
+13:32:15.558|DVDMonitor|F9000060|Force First Trigger Completed Successfully
+13:32:15.558|ScnSysInfo|F9000000|Get Space for Usb0:
+13:32:15.558|DVDMonitor|F9000060|DVDMonitor Thread Work Complete
+13:32:15.558|ScnSysInfo|F9000000|Get Space for Usb1:
+13:32:15.558|SkinXMLReader|F9000000|Configurable Scene:   InstanceID:  [StatisticsPopup] - ClassName:  [ScnPopup]
+13:32:15.559|ScnKinectVoice|F9000000|ScnKinectVoice::OnInit
+13:32:15.559|SkinManager|F9000000|SceneObjectMap- Scene Name:  Main,  HXUIOBJ:  00010014
+13:32:19.189|KeyPress|F9000000|Keystroke Flags = 2
+13:32:19.189|KeyPress|F9000000|Keystroke HidCode = 0
+13:32:19.189|KeyPress|F9000000|Keystroke Unicode = 0
+13:32:19.189|KeyPress|F9000000|Keystroke User Index = 0
+13:32:19.189|KeyPress|F9000000|Keystroke Virtual Key = 5816
+13:32:19.189|KeyPress|F9000000|Capabilities Flags = 0
+13:32:19.189|KeyPress|F9000000|Capabilities Gamepad.bLeftTrigger = 0
+13:32:19.189|KeyPress|F9000000|Capabilities Gamepad.bRightTrigger = 0
+13:32:19.189|KeyPress|F9000000|Capabilities Gamepad.sThumbLX = 0
+13:32:19.189|KeyPress|F9000000|Capabilities Gamepad.sThumbLY = 0
+13:32:19.189|KeyPress|F9000000|Capabilities Gamepad.sThumbRX = 0
+13:32:19.189|KeyPress|F9000000|Capabilities Gamepad.sThumbRY = 0
+13:32:19.189|KeyPress|F9000000|Capabilities Gamepad.wButtons = 0
+13:32:19.189|KeyPress|F9000000|Capabilities SubType = 0
+13:32:19.189|KeyPress|F9000000|Capabilities Type = 0
+13:32:19.189|KeyPress|F9000000|Capabilities Vibration = 0

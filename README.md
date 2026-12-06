@@ -165,7 +165,7 @@ O número no fim do nome da pasta é a versão do pacote. Para atualizar uma dep
   chmod +x Dependencias/iso2god_1.9.0/iso2god
   ```
 
-- **Exploit (`bad_avatar_<versão>`)** e **Bad Avatar HDD (`bad_avatar_hdd_<versão>`):** o conteúdo de cada pacote, do jeito que ele vai na raiz do disco. Um pacote copiado de um pendrive que já rodou no Xbox 360 traz logs (com gamertag e IP), screenshots e o MAC do console; o `.gitignore` deixa isso fora do GitHub.
+- **Exploit (`bad_avatar_<versão>`)** e **Bad Avatar HDD (`bad_avatar_hdd_<versão>`):** o conteúdo de cada pacote, do jeito que ele vai na raiz do disco.
 
 ### Depois de compilar
 

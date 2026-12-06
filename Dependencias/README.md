@@ -10,10 +10,6 @@ O que o `build.sh` coloca dentro do app. Cada uma fica numa pasta `<nome>_<vers�
 
 Cada programa é de quem o fez e segue os termos do autor; o iXbox360 só os leva até o disco.
 
-## O que não vai para o GitHub
-
-Quando o exploit roda, o Xbox 360 grava no pendrive coisas de quem está usando: logs do Aurora e do Freestyle (com gamertag e IP), screenshots, os bancos do Freestyle, o cache do painel e o MAC do console (`OriginalMACAddress.bin`). O `.gitignore` deixa isso de fora. Se você copiar um pacote de um pendrive já usado, confira com `git status --ignored Dependencias` o que ficou de fora antes de subir.
-
 ## Atualizar uma dependência
 
 Ponha a versão nova numa pasta nova, com o conteúdo do jeito que vai na raiz do disco, e rode o `./build.sh`. Por exemplo, para o iso2god:

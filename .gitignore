@@ -5,13 +5,3 @@ build/
 # macOS
 .DS_Store
 ._*
-
-# Dependencias/ vai para o repositório, menos o que o Xbox 360 grava no pendrive ao usar o exploit:
-# logs, screenshots, bancos do Freestyle, cache do painel e o MAC do console. São dados de quem usou.
-Dependencias/**/Data/Logs/
-Dependencias/**/Data/Databases/
-Dependencias/**/Screenshots/
-Dependencias/**/OriginalMACAddress.bin
-Dependencias/**/ContentCache.pkg
-Dependencias/**/*.log
-Dependencias/**/*.log.last

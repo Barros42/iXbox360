@@ -163,7 +163,7 @@ The number at the end of the folder name is the package version. To update a dep
   chmod +x Dependencias/iso2god_1.9.0/iso2god
   ```
 
-- **Exploit (`bad_avatar_<version>`)** and **Bad Avatar HDD (`bad_avatar_hdd_<version>`):** the contents of each package, laid out exactly as they go at the root of the drive. A package copied from a USB drive that has already run on an Xbox 360 carries logs (with gamertag and IP), screenshots and the console's MAC address; `.gitignore` keeps them off GitHub.
+- **Exploit (`bad_avatar_<version>`)** and **Bad Avatar HDD (`bad_avatar_hdd_<version>`):** the contents of each package, laid out exactly as they go at the root of the drive.
 
 ### After building
 
