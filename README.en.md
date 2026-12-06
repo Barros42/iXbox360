@@ -8,7 +8,7 @@ A Mac app that prepares an external drive for a modded Xbox 360. It formats the 
 
 ## What it does
 
-The app has four tabs, in the sidebar on the left. The first three are the steps to prepare the drive, in that order. The fourth works with the Xbox 360 turned on.
+The app has five tabs, in the sidebar on the left. The first three are the steps to prepare the drive, in that order. The fourth, **Library**, shows the games already on the drive. The fifth, **FTP**, works with the Xbox 360 turned on.
 
 ### 1. Prepare Drive
 
@@ -55,6 +55,17 @@ Also:
 - **Verified copy:** checks the size of every copied file, deletes the `._` and `.DS_Store` files that macOS scatters around (the Xbox 360 doesn't like them), and ejects the drive at the end, if you want.
 - **Safe cancel:** if you cancel or something fails, it deletes whatever was left half-done.
 - **Send over the network, without an external drive:** in **Send to**, choose **Xbox 360 over the network** and connect in the FTP tab. Games go to the games folder on the console (by default `/Hdd1/Put_Games_Here`), organized the same way as on the drive: `<games folder>/<Name>/<TitleID>/…`. DLC and Title Updates go to `Content/<profile>/<TitleID>/` on the same Xbox 360 drive. ISOs are converted on the Mac first and, if you want, deleted from the Mac once they're sent. If you send again, the transfer picks up where it left off. The games show up in Aurora after it scans the folder again; if the folder isn't in *Settings › Content › Scan Paths*, add it there (the `Put_Games_Here` folder on ready-made hard drives is usually already there).
+
+### Library
+
+The games already on the selected external drive, with cover, info and description. It's under **On the external drive** in the sidebar (⌘5).
+
+![Library tab](docs/biblioteca.png)
+
+- **The whole drive:** looks for GOD, XBLA and demo games and folders with `default.xex` across the drive, up to 5 folders deep: the games folder, `Content` and the folders you created. What comes with the exploit (Aurora, Freestyle, BadUpdate) is left out, and DLC and Title Updates aren't listed.
+- **Each game** shows its cover, format, Title ID, year, developer, genre, the start of the description, size and the folder it's in. Click it to open the details, with the full description and the screenshots. You can also show covers only and filter by name or Title ID.
+- **Missing discs:** a multi-disc game missing one of its discs shows a “Disc 2 is missing” warning.
+- **Always up to date:** the list is read again after copying games, formatting or switching drives. Covers come from the same cache as the Games tab.
 
 ### FTP
 
@@ -255,7 +266,7 @@ The tests run without Xcode. With `-` in place of the ISO, they create a minimal
 ```sh
 swiftc -swift-version 5 Sources/Core.swift Sources/Metadata.swift Sources/Language.swift Sources/Aurora.swift Sources/AuroraFTP.swift \
   Sources/AuroraScript.swift Sources/Content.swift Sources/Exploit.swift Sources/DiskPrep.swift Sources/FTP.swift Sources/FTPLibrary.swift \
-  Sources/FTPInstall.swift Sources/InstallDisc.swift Tests/*.swift -o /tmp/ixbox360-testes
+  Sources/FTPInstall.swift Sources/InstallDisc.swift Sources/DiskLibrary.swift Tests/*.swift -o /tmp/ixbox360-testes
 /tmp/ixbox360-testes "$PWD/Dependencias/iso2god_1.8.0/iso2god" - "$(mktemp -d)" --sem-internet
 ```
 
@@ -269,7 +280,7 @@ swiftc -swift-version 5 Sources/Core.swift Sources/Metadata.swift Sources/Langua
 | File | What's in it |
 |---|---|
 | `Sources/App.swift`, `AppModel*.swift` | App state and what each button does |
-| `Sources/Views.swift`, `DiskViews.swift`, `FTPViews.swift`, `BadAvatarViews.swift` | Screens (SwiftUI) |
+| `Sources/Views.swift`, `DiskViews.swift`, `LibraryViews.swift`, `FTPViews.swift`, `BadAvatarViews.swift` | Screens (SwiftUI) |
 | `Sources/ManualView.swift` | The manual (this README's step-by-step guide, inside the app) |
 | `Sources/Language.swift`, `SettingsView.swift` | App language and the Settings window (⌘,) |
 | `Localization/` | Translations: `en.json` and `es.json` (Portuguese text → translation) and `InfoPlist.json` (permission requests) |
@@ -282,6 +293,7 @@ swiftc -swift-version 5 Sources/Core.swift Sources/Metadata.swift Sources/Langua
 | `Sources/AuroraFTP.swift` | Covers and descriptions in the Xbox 360's Aurora, over the network |
 | `Sources/Metadata.swift` | Cover and info from the internet |
 | `Sources/FTP.swift` | FTP client and finding the Xbox 360 on the network |
+| `Sources/DiskLibrary.swift` | Finding the games already on the external drive (Library tab) |
 | `Sources/FTPLibrary.swift` | Finding the games installed on the Xbox 360 over FTP, and paths for sending games |
 | `Sources/FTPInstall.swift` | Installing a package (Bad Avatar HDD) at the root of an Xbox 360 drive over FTP |
 | `Tests/` | Tests and the fake FTP server |

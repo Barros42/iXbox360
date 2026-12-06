@@ -7,7 +7,7 @@ enum FTPMode: Hashable {
     case files, games
 }
 
-/// Um jogo achado no Xbox 360, com o que veio da internet.
+/// Um jogo achado no Xbox 360 (aba FTP) ou no disco externo (aba Biblioteca), com o que veio da internet.
 @MainActor
 final class RemoteGame: ObservableObject, Identifiable {
     let id: String
@@ -16,6 +16,8 @@ final class RemoteGame: ObservableObject, Identifiable {
     @Published var metadata: GameMetadata?
     @Published var cover: NSImage?
     @Published var loadingMetadata = false
+    /// A busca da capa e das informações já terminou (achando ou não).
+    @Published var lookedUp = false
 
     init(_ game: XboxGame) {
         id = game.id
@@ -38,7 +40,7 @@ final class RemoteGame: ObservableObject, Identifiable {
 }
 
 /// O que o escaneamento, que roda fora da thread principal, já fez.
-private final class FTPScanState: @unchecked Sendable {
+final class GameScanState: @unchecked Sendable {
     private let lock = NSLock()
     private var _text = ""
     private var _games: [XboxGame] = []
@@ -88,10 +90,10 @@ extension AppModel {
         ftpGamesError = nil
         ftpGamesProgress = String(localized: "Procurando jogos em \(root)…")
         appendLog("▶ " + String(localized: "FTP: procurando jogos em \(root)"))
-        let state = FTPScanState()
+        let state = GameScanState()
 
         let (covers, coverQueue) = AsyncStream.makeStream(of: RemoteGame.self)
-        Task { await ftpLoadCovers(covers) }
+        Task { await loadCovers(covers) }
 
         Task {
             let task = Task.detached(priority: .userInitiated) { () throws -> Bool in
@@ -159,21 +161,22 @@ extension AppModel {
     }
 
     /// Capa e informações pela internet (ou do cache), três jogos por vez.
-    private func ftpLoadCovers(_ games: AsyncStream<RemoteGame>) async {
+    func loadCovers(_ games: AsyncStream<RemoteGame>) async {
         await withTaskGroup(of: Void.self) { group in
             var running = 0
             for await game in games where game.hasTitleID {
                 if running >= 3 { _ = await group.next(); running -= 1 }
-                group.addTask { await self.ftpLookup(game) }
+                group.addTask { await self.lookupCover(game) }
                 running += 1
             }
         }
     }
 
-    private func ftpLookup(_ game: RemoteGame) async {
+    private func lookupCover(_ game: RemoteGame) async {
         game.loadingMetadata = true
         let r = await metadataFetcher.lookup(titleID: game.game.titleID, name: game.game.name, allowNetwork: fetchMetadata)
         game.loadingMetadata = false
+        game.lookedUp = true
         game.metadata = r.metadata
         if let data = r.cover, let image = NSImage(data: data) { game.cover = image }
     }

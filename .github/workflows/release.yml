@@ -44,7 +44,7 @@ jobs:
           testes="$RUNNER_TEMP/ixbox360-testes"
           swiftc -swift-version 5 Sources/Core.swift Sources/Metadata.swift Sources/Language.swift Sources/Aurora.swift Sources/AuroraFTP.swift \
             Sources/AuroraScript.swift Sources/Content.swift Sources/Exploit.swift Sources/DiskPrep.swift Sources/FTP.swift Sources/FTPLibrary.swift \
-            Sources/FTPInstall.swift Sources/InstallDisc.swift Tests/*.swift -o "$testes"
+            Sources/FTPInstall.swift Sources/InstallDisc.swift Sources/DiskLibrary.swift Tests/*.swift -o "$testes"
           iso2god=( "$PWD"/Dependencias/iso2god_[0-9]*/iso2god )
           "$testes" "${iso2god[${#iso2god[@]}-1]}" - "$(mktemp -d)" --sem-internet
 

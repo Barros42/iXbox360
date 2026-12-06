@@ -8,7 +8,7 @@ App para Mac que prepara un disco externo para la Xbox 360 desbloqueada. Formate
 
 ## Qué hace
 
-La app tiene cuatro pestañas, en la barra lateral de la izquierda. Las tres primeras son los pasos para preparar el disco, en ese orden. La cuarta funciona con la Xbox 360 encendida.
+La app tiene cinco pestañas, en la barra lateral de la izquierda. Las tres primeras son los pasos para preparar el disco, en ese orden. La cuarta, **Biblioteca**, muestra los juegos que ya están en el disco. La quinta, **FTP**, funciona con la Xbox 360 encendida.
 
 ### 1. Preparar disco
 
@@ -55,6 +55,17 @@ Y además:
 - **Copia verificada:** comprueba el tamaño de cada archivo copiado, borra los archivos `._` y `.DS_Store` que macOS va dejando (a la Xbox 360 no le gustan) y expulsa el disco al final, si quieres.
 - **Cancelar con seguridad:** si cancelas o hay un error, borra lo que se ha quedado a medias.
 - **Enviar por la red, sin disco externo:** en **Enviar a**, elige **Xbox 360 por la red** y conéctate en la pestaña FTP. Los juegos van a la carpeta de juegos de la consola (por defecto `/Hdd1/Put_Games_Here`) con la misma organización que en el disco: `<carpeta de juegos>/<Nombre>/<TitleID>/…`. Los DLC y Title Updates van a `Content/<perfil>/<TitleID>/` en la misma unidad de la Xbox 360. Los ISO se convierten antes en el Mac y, si quieres, se borran del Mac después de enviarlos. Si vuelves a enviar, el envío continúa donde se quedó. Los juegos aparecen en Aurora cuando vuelve a escanear la carpeta; si no está en *Settings › Content › Scan Paths*, añádela allí (en los discos duros ya preparados, la carpeta `Put_Games_Here` normalmente ya está añadida).
+
+### Biblioteca
+
+Los juegos que ya están en el disco externo seleccionado, con carátula, información y descripción. Está en **En el disco externo**, en la barra lateral (⌘5).
+
+![Pestaña Biblioteca](docs/biblioteca.png)
+
+- **Todo el disco:** busca juegos GOD, XBLA, demos y carpetas con `default.xex` en todo el disco, hasta 5 carpetas de profundidad: la carpeta de juegos, `Content` y las carpetas que hayas creado. Lo que viene con el exploit (Aurora, Freestyle, BadUpdate) queda fuera, y los DLC y Title Updates no entran en la lista.
+- **Cada juego** muestra la carátula, el formato, el Title ID, el año, la desarrolladora, el género, el principio de la descripción, el tamaño y la carpeta donde está. Al hacer clic, se abre la ficha con la descripción completa y las capturas. También se pueden ver solo las carátulas y filtrar por nombre o Title ID.
+- **Discos que faltan:** un juego de varios discos al que le falta alguno aparece con el aviso “Falta el disco 2”.
+- **Siempre al día:** la lista se vuelve a leer después de copiar juegos, formatear o cambiar de disco. Las carátulas salen de la misma caché que la pestaña Juegos.
 
 ### FTP
 
@@ -255,7 +266,7 @@ Las pruebas se ejecutan sin Xcode. Con `-` en lugar del ISO, crean ellas mismas 
 ```sh
 swiftc -swift-version 5 Sources/Core.swift Sources/Metadata.swift Sources/Language.swift Sources/Aurora.swift Sources/AuroraFTP.swift \
   Sources/AuroraScript.swift Sources/Content.swift Sources/Exploit.swift Sources/DiskPrep.swift Sources/FTP.swift Sources/FTPLibrary.swift \
-  Sources/FTPInstall.swift Sources/InstallDisc.swift Tests/*.swift -o /tmp/ixbox360-testes
+  Sources/FTPInstall.swift Sources/InstallDisc.swift Sources/DiskLibrary.swift Tests/*.swift -o /tmp/ixbox360-testes
 /tmp/ixbox360-testes "$PWD/Dependencias/iso2god_1.8.0/iso2god" - "$(mktemp -d)" --sem-internet
 ```
 
@@ -269,7 +280,7 @@ swiftc -swift-version 5 Sources/Core.swift Sources/Metadata.swift Sources/Langua
 | Archivo | Qué contiene |
 |---|---|
 | `Sources/App.swift`, `AppModel*.swift` | Estado de la app y lo que hace cada botón |
-| `Sources/Views.swift`, `DiskViews.swift`, `FTPViews.swift`, `BadAvatarViews.swift` | Pantallas (SwiftUI) |
+| `Sources/Views.swift`, `DiskViews.swift`, `LibraryViews.swift`, `FTPViews.swift`, `BadAvatarViews.swift` | Pantallas (SwiftUI) |
 | `Sources/ManualView.swift` | El manual (el paso a paso de este README, dentro de la app) |
 | `Sources/Language.swift`, `SettingsView.swift` | Idioma de la app y la ventana de Ajustes (⌘,) |
 | `Localization/` | Traducciones: `en.json` y `es.json` (texto en portugués → traducción) e `InfoPlist.json` (solicitudes de permiso) |
@@ -282,6 +293,7 @@ swiftc -swift-version 5 Sources/Core.swift Sources/Metadata.swift Sources/Langua
 | `Sources/AuroraFTP.swift` | Carátulas y descripciones en Aurora de la Xbox 360, por la red |
 | `Sources/Metadata.swift` | Carátula e información desde internet |
 | `Sources/FTP.swift` | Cliente FTP y búsqueda de la Xbox 360 en la red |
+| `Sources/DiskLibrary.swift` | Búsqueda de los juegos que ya están en el disco externo (pestaña Biblioteca) |
 | `Sources/FTPLibrary.swift` | Búsqueda de los juegos instalados en la Xbox 360 por FTP y rutas para enviar juegos |
 | `Sources/FTPInstall.swift` | Instalación de un paquete (Bad Avatar HDD) en la raíz de una unidad de la Xbox 360 por FTP |
 | `Tests/` | Pruebas y el servidor FTP falso |

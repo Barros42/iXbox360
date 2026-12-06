@@ -6,6 +6,23 @@ O número da versão aparece ao lado do nome do app, na primeira linha do log e 
 - O do meio muda quando entra coisa nova.
 - O último muda quando só há correções.
 
+## 2.9.0 — 6 de dezembro de 2026
+
+**Novidades**
+
+- **Biblioteca:** uma aba nova, em **No disco externo** na barra lateral (⌘5), mostra os jogos que já estão no disco externo selecionado, com capa, informações e descrição.
+  - Cada jogo aparece com a capa, o formato (GOD, XBLA, extraído), o Title ID, o ano, a desenvolvedora, o gênero, o começo da descrição, o tamanho e a pasta onde está. Clicando, abre a ficha com a descrição inteira e as screenshots.
+  - Também dá para ver só as capas e filtrar por nome ou Title ID.
+  - O app procura no disco inteiro, até 5 pastas para dentro: a pasta dos jogos, `Content` e as pastas que você criou. O que vem com o exploit (Aurora, Freestyle, BadUpdate) fica de fora, e DLC e Title Updates não entram na lista.
+  - Um jogo de mais de um disco sem algum deles aparece com o aviso “Falta o disco 2”.
+  - A lista é lida de novo depois de copiar jogos, formatar ou trocar de disco. As capas e as informações vêm do mesmo cache da aba Jogos, então os jogos que já passaram pela fila aparecem na hora.
+  - Jogos arrastados para a Biblioteca vão para a fila da aba Jogos.
+- Os atalhos ⌘1 a ⌘4 continuam os mesmos; a Biblioteca é o ⌘5.
+
+**Por dentro**
+
+- A Biblioteca usa a mesma busca da aba FTP › Jogos, lendo as pastas do disco (`Sources/DiskLibrary.swift`), com testes novos em `Tests/DiskLibraryTests.swift`. O comando dos testes ganhou o `Sources/DiskLibrary.swift`.
+
 ## 2.8.0 — 6 de dezembro de 2026
 
 **Novidades**

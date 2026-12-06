@@ -24,6 +24,7 @@ struct ContentView: View {
                     case .exploit: ExploitTab()
                     case .games: GamesTab(dropTargeted: dropTargeted)
                     case .ftp: FTPTab(dropTargeted: dropTargeted)
+                    case .library: LibraryTab()
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -48,6 +49,8 @@ struct ContentView: View {
                 return model.ftpConnected && !model.ftpAtRoot && !urls.isEmpty
             }
             model.add(urls)
+            // na Biblioteca, mostra a fila, que é de onde os jogos vão para o disco
+            if model.tab == .library, !urls.isEmpty { model.tab = .games }
             return !urls.isEmpty
         } isTargeted: { dropTargeted = $0 }
         .onChange(of: model.tab) { _, _ in
@@ -155,7 +158,7 @@ struct VolumeBar: View {
 }
 
 /// A barra lateral: o app, os três passos, numerados na ordem em que se prepara o disco (o número vira ✓ quando o
-/// passo está feito), o FTP (com o Xbox 360 ligado), e embaixo o manual e os ajustes.
+/// passo está feito), a Biblioteca (o que já está no disco), o FTP (com o Xbox 360 ligado), e embaixo o manual e os ajustes.
 struct Sidebar: View {
     static let width: CGFloat = 220
     @EnvironmentObject var model: AppModel
@@ -189,6 +192,8 @@ struct Sidebar: View {
 
             sectionTitle("Passos")
             ForEach(AppTab.allCases.filter { $0.step != nil }) { tab in row(tab) }
+            sectionTitle("No disco externo").padding(.top, 14)
+            row(.library)
             sectionTitle("Pela rede").padding(.top, 14)
             row(.ftp)
 
@@ -225,7 +230,7 @@ struct Sidebar: View {
         switch tab {
         case .disk: return model.diskStepDone
         case .exploit: return model.exploitStepDone
-        case .games, .ftp: return false
+        case .games, .ftp, .library: return false
         }
     }
 
@@ -252,9 +257,18 @@ struct Sidebar: View {
                 Spacer(minLength: 4)
                 if model.busy != nil, busyTab == tab {
                     ProgressView().controlSize(.mini)
+                } else if tab == .library, model.libraryScanning {
+                    ProgressView().controlSize(.mini)
                 }
                 if tab == .ftp, model.ftpConnected {
                     Circle().fill(selected ? Color.white : Color.green).frame(width: 7, height: 7).help("Conectado ao Xbox 360")
+                }
+                if tab == .library, model.libraryIsCurrent, !model.libraryScanning, !model.libraryGames.isEmpty {
+                    Text("\(model.libraryGames.count)")
+                        .font(.caption.weight(.semibold)).monospacedDigit()
+                        .padding(.horizontal, 6).padding(.vertical, 1)
+                        .background(Capsule().fill(selected ? Color.white.opacity(0.25) : Color.secondary.opacity(0.18)))
+                        .help("Jogos no disco externo")
                 }
                 if tab == .games, !model.jobs.isEmpty {
                     Text("\(model.jobs.count)")

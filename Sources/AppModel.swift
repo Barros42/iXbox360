@@ -264,7 +264,8 @@ final class Job: ObservableObject, Identifiable {
 
 /// As abas, na ordem em que a pessoa prepara o disco.
 enum AppTab: String, CaseIterable, Identifiable {
-    case disk, exploit, games, ftp
+    // a ordem é a dos atalhos ⌘1…⌘5 (a Biblioteca veio depois: ⌘5)
+    case disk, exploit, games, ftp, library
     var id: String { rawValue }
     var title: String {
         switch self {
@@ -272,6 +273,7 @@ enum AppTab: String, CaseIterable, Identifiable {
         case .exploit: return String(localized: "Exploit")
         case .games: return String(localized: "Jogos")
         case .ftp: return "FTP"
+        case .library: return String(localized: "Biblioteca")
         }
     }
     var symbol: String {
@@ -280,6 +282,7 @@ enum AppTab: String, CaseIterable, Identifiable {
         case .exploit: return "key.fill"
         case .games: return "gamecontroller.fill"
         case .ftp: return "network"
+        case .library: return "books.vertical.fill"
         }
     }
     /// O que a aba faz, embaixo do nome dela no alto do conteúdo.
@@ -289,6 +292,7 @@ enum AppTab: String, CaseIterable, Identifiable {
         case .exploit: return String(localized: "Passo 2: copiar o exploit para o disco externo")
         case .games: return String(localized: "Passo 3: converter e mandar os jogos")
         case .ftp: return String(localized: "Com o Xbox 360 ligado, pela rede")
+        case .library: return String(localized: "Os jogos que já estão no disco externo")
         }
     }
     /// Número do passo na preparação do disco (o FTP não é um passo: é com o Xbox 360 ligado, pela rede).
@@ -297,7 +301,7 @@ enum AppTab: String, CaseIterable, Identifiable {
         case .disk: return 1
         case .exploit: return 2
         case .games: return 3
-        case .ftp: return nil
+        case .ftp, .library: return nil
         }
     }
 }
@@ -314,7 +318,13 @@ final class AppModel: ObservableObject {
     @Published var tab: AppTab { didSet { UserDefaults.standard.set(tab.rawValue, forKey: K.tab) } }
     @Published var jobs: [Job] = []
     @Published var isRunning = false {
-        didSet { if !isRunning { busy = nil } }
+        didSet {
+            if !isRunning {
+                busy = nil
+                // formatar, instalar o exploit, copiar jogos, limpar: o que está no disco pode ter mudado
+                if oldValue { libraryDiskChanged() }
+            }
+        }
     }
     @Published var busy: BusyTask?
     @Published var statusText = ""
@@ -327,7 +337,7 @@ final class AppModel: ObservableObject {
         didSet {
             if let v = selectedVolume { UserDefaults.standard.set(v.name, forKey: K.volumeName) }
             if selectedVolumePath != oldValue {
-                refreshAurora(); refreshDriveGames(); refreshExploitStatus()
+                refreshAurora(); refreshDriveGames(); refreshExploitStatus(); libraryDiskChanged()
                 if let disk = disks.first(where: { $0.contains(mountPoint: selectedVolumePath) }) { formatDiskID = disk.id }
             }
         }
@@ -343,7 +353,9 @@ final class AppModel: ObservableObject {
     @Published var createGamesFolder: Bool { didSet { UserDefaults.standard.set(createGamesFolder, forKey: K.createGames) } }
 
     // Exploit
-    @Published var exploit: ExploitPackage?
+    /// O pacote do exploit (carrega em segundo plano). A Biblioteca usa para deixar de fora o que é do exploit:
+    /// quando ele chega ou muda, a lista é lida de novo.
+    @Published var exploit: ExploitPackage? { didSet { libraryDiskChanged() } }
     @Published var exploitProblem: String?
     /// O exploit no disco selecionado (nil enquanto lê ou sem disco).
     @Published var exploitStatus: ExploitPackage.Status?
@@ -355,6 +367,21 @@ final class AppModel: ObservableObject {
     @Published var aurora: AuroraSummary?
     /// Jogos de mais de um disco da lista que já têm disco no disco externo, por Title ID.
     @Published private(set) var driveGames: [String: DriveGame] = [:]
+
+    // Biblioteca: os jogos que já estão no disco externo
+    @Published var libraryGames: [RemoteGame] = []
+    @Published var libraryScanning = false
+    /// O que a leitura está fazendo agora ("Procurando jogos em Games/Halo 3…").
+    @Published var libraryProgress = ""
+    /// O disco (o caminho dele em /Volumes) da lista que está na tela; nil: ainda não leu nenhum.
+    @Published var libraryVolume: String?
+    /// Por que a última leitura não deu certo.
+    @Published var libraryError: String?
+    /// A última leitura parou antes do fim (pastas demais).
+    @Published var libraryTruncated = false
+    /// Algo mexeu no disco depois da última leitura: lê de novo quando a aba abrir.
+    var libraryStale = true
+    var libraryCancel = CancelFlag()
 
     // FTP (o Xbox 360 ligado, pela rede)
     @Published var ftpHost: String { didSet { UserDefaults.standard.set(ftpHost, forKey: K.ftpHost) } }
@@ -602,6 +629,7 @@ final class AppModel: ObservableObject {
         case .exploit: return exploitFooterText
         case .games: return gamesFooterText
         case .ftp: return ftpFooterText
+        case .library: return libraryFooterText
         }
     }
 

@@ -87,7 +87,7 @@ final class Roteiro {
         }
         model.tab = .disk
         model.selectDisk(sandisk)
-        try await capturar(janela, "preparar-disco")
+        try await capturar(janela, "preparar-disco", aba: .disk)
 
         // 2. Exploit: instalado no XBOX360
         print("→ Exploit")
@@ -97,7 +97,7 @@ final class Roteiro {
         try await esperar("o pacote do exploit") { model.exploit != nil }
         model.installExploit()
         try await esperar("a instalação do exploit", segundos: 600) { !model.isRunning && model.exploitStatus?.isComplete == true }
-        try await capturar(janela, "exploit")
+        try await capturar(janela, "exploit", aba: .exploit)
 
         // 3. Jogos: um ISO convertido e pacotes copiados para o disco
         print("→ Jogos")
@@ -111,9 +111,17 @@ final class Roteiro {
         model.start()
         try await esperar("a conversão e a cópia", segundos: 900) { !model.isRunning && model.jobs.allSatisfy { $0.status == .done } }
         await esperarSemErro(segundos: 30) { model.jobs.allSatisfy { $0.metadataState != .loading } }
-        try await capturar(janela, "jogos")
+        try await capturar(janela, "jogos", aba: .games)
 
-        // 4. FTP: o Xbox 360 de mentira
+        // 4. Biblioteca: o que ficou no XBOX360 depois da fila (o exploit fica de fora)
+        print("→ Biblioteca")
+        model.tab = .library
+        model.libraryScanIfNeeded()
+        try await esperar("a leitura do disco") { model.libraryIsCurrent && !model.libraryScanning && model.libraryGames.count >= 3 }
+        await esperarSemErro(segundos: 30) { model.libraryGames.allSatisfy { !$0.hasTitleID || $0.lookedUp } }
+        try await capturar(janela, "biblioteca", aba: .library)
+
+        // 5. FTP: o Xbox 360 de mentira
         print("→ FTP")
         let porta = try iniciarServidor(criarXbox())
         model.tab = .ftp
@@ -123,7 +131,7 @@ final class Roteiro {
         model.ftpOpen("/Hdd1/Put_Games_Here")
         try await esperar("a pasta dos jogos") { model.ftpPath == "/Hdd1/Put_Games_Here" && !model.ftpLoading && !model.ftpEntries.isEmpty }
         model.ftpHost = ipDeMentira   // só o rótulo: a conexão já está feita
-        try await capturar(janela, "ftp")
+        try await capturar(janela, "ftp", aba: .ftp)
 
         print("→ FTP, jogos")
         model.ftpMode = .games
@@ -131,7 +139,7 @@ final class Roteiro {
         await esperarSemErro(segundos: 45) {
             model.ftpGames.filter(\.hasTitleID).allSatisfy { !$0.loadingMetadata && ($0.metadata != nil || $0.cover != nil) }
         }
-        try await capturar(janela, "ftp-jogos")
+        try await capturar(janela, "ftp-jogos", aba: .ftp)
         model.ftpDisconnect()
         print("✓ Capturas em \(saida.path)")
     }
@@ -154,10 +162,25 @@ final class Roteiro {
     }
 
     /// Captura a janela (sem sombra), tira a barra de título e reduz para `largura`.
-    func capturar(_ w: NSWindow, _ nome: String) async throws {
-        NSApp.activate(ignoringOtherApps: true)
-        w.makeKeyAndOrderFront(nil)
+    /// Volta para `aba` (se alguém clicou na janela no meio do caminho) e espera a janela ficar em primeiro plano:
+    /// fora dele, o macOS desenha os botões verdes em cinza.
+    func capturar(_ w: NSWindow, _ nome: String, aba: AppTab) async throws {
+        let model = AppModel.shared
+        if model.tab != aba { print("  (alguém trocou de aba: voltando para \(aba.title))"); model.tab = aba }
+        // o macOS só deixa o app vir para a frente quando ninguém está usando outro app
+        var tentativas = 0
+        repeat {
+            NSApp.activate(ignoringOtherApps: true)
+            w.makeKeyAndOrderFront(nil)
+            try await Task.sleep(for: .milliseconds(500))
+            tentativas += 1
+            if tentativas == 6 { print("  esperando a janela vir para a frente: não use o Mac até terminar…") }
+        } while !(NSApp.isActive && w.isKeyWindow) && tentativas < 180
+        guard NSApp.isActive && w.isKeyWindow else {
+            throw Falha("a janela não veio para a frente em 90 s (outro app em uso): \(nome).png sairia com os botões cinza")
+        }
         try await Task.sleep(for: .seconds(2))
+        guard model.tab == aba else { throw Falha("a aba mudou durante a captura de \(nome): não clique na janela até terminar") }
         let bruta = trabalho.appendingPathComponent("\(nome)-bruta.png")
         try await rodar("/usr/sbin/screencapture", ["-x", "-o", "-l\(w.windowNumber)", bruta.path])
         let barra = (w.frame.height - w.contentLayoutRect.height) * w.backingScaleFactor

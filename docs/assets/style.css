@@ -181,7 +181,7 @@ h3 { margin: 0; font: 700 22px/1.3 var(--font-display); }
 /* As quatro abas */
 
 .tabs-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
   list-style: none; margin: 40px 0 0; padding: 0;
 }
 .tabs-grid li {
@@ -297,6 +297,7 @@ footer p { margin: 0; }
 
 @media (max-width: 960px) {
   .tabs-grid { grid-template-columns: repeat(2, 1fr); }
+  .tabs-grid li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .feature, .feature.flip { grid-template-columns: 1fr; gap: 28px; margin-top: 72px; }
   .feature.flip .feature-text { order: 0; }
   .build { grid-template-columns: 1fr; gap: 12px; }

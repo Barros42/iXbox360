@@ -72,6 +72,10 @@ do { try await prepTests(tmp: prepTmp) } catch { check(false, "iXbox360: \(error
 let ftpTmp = FileManager.default.temporaryDirectory.appendingPathComponent("ftp-testes-\(UUID().uuidString)")
 do { try ftpTests(tmp: ftpTmp) } catch { check(false, "ftp: \(error.localizedDescription)") }
 
+let libraryTmp = FileManager.default.temporaryDirectory.appendingPathComponent("biblioteca-testes-\(UUID().uuidString)")
+do { try diskLibraryTests(tmp: libraryTmp) } catch { check(false, "biblioteca no disco: \(error.localizedDescription)") }
+try? FileManager.default.removeItem(at: libraryTmp)
+
 if let dir = ProcessInfo.processInfo.environment["AURORA_FIXTURES"] {
     auroraFixtureTests(URL(fileURLWithPath: dir))
 }

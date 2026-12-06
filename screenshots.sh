@@ -1,8 +1,8 @@
 #!/bin/zsh
-# Tira de novo as capturas de tela de docs/ (README e site): preparar-disco, exploit, jogos, ftp e ftp-jogos.
+# Tira de novo as capturas de tela de docs/ (README e site): preparar-disco, exploit, jogos, biblioteca, ftp e ftp-jogos.
 # Usa o app de verdade, em português e no modo escuro, com discos de mentira (imagens de disco), pacotes de teste
 # e o servidor FTP de mentira dos testes. Nenhum disco seu é tocado. Precisa de internet para as capas.
-# A janela aparece na tela por uns minutos: deixe o Mac quieto até terminar.
+# A janela aparece na tela por uns minutos: não clique nela nem em outro app até terminar.
 set -euo pipefail
 
 ROOT="${0:A:h}"

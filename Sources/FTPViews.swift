@@ -713,7 +713,7 @@ struct RemoteGameCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            artwork
+            RemoteGameArtwork(game: game)
                 .aspectRatio(0.72, contentMode: .fit)
                 .frame(maxWidth: .infinity)
                 .clipShape(RoundedRectangle(cornerRadius: 6))
@@ -742,8 +742,22 @@ struct RemoteGameCard: View {
         .help(game.game.folder)
     }
 
-    @ViewBuilder
-    private var artwork: some View {
+    private func badge(_ text: String) -> some View {
+        Text(text)
+            .font(.caption2.weight(.bold))
+            .padding(.horizontal, 5)
+            .padding(.vertical, 1.5)
+            .background(Capsule().fill(.black.opacity(0.62)))
+            .foregroundStyle(.white)
+    }
+}
+
+/// A capa do jogo; sem capa, o ícone que vem no pacote (ou um controle) sobre um fundo verde.
+struct RemoteGameArtwork: View {
+    @ObservedObject var game: RemoteGame
+    var iconSize: CGFloat = 64
+
+    var body: some View {
         if let cover = game.cover {
             Color.clear.overlay {
                 Image(nsImage: cover).resizable().aspectRatio(contentMode: .fill)
@@ -755,12 +769,12 @@ struct RemoteGameCard: View {
                     Image(nsImage: icon)
                         .resizable()
                         .interpolation(.high)
-                        .frame(width: 64, height: 64)
-                        .clipShape(RoundedRectangle(cornerRadius: 8))
+                        .frame(width: iconSize, height: iconSize)
+                        .clipShape(RoundedRectangle(cornerRadius: iconSize / 8))
                         .shadow(color: .black.opacity(0.25), radius: 2, y: 1)
                 } else {
                     Image(systemName: game.game.problem == nil ? "gamecontroller.fill" : "questionmark.folder.fill")
-                        .font(.system(size: 34))
+                        .font(.system(size: iconSize * 0.53))
                         .foregroundStyle(Color.app.opacity(0.8))
                 }
                 if game.loadingMetadata {
@@ -768,15 +782,6 @@ struct RemoteGameCard: View {
                 }
             }
         }
-    }
-
-    private func badge(_ text: String) -> some View {
-        Text(text)
-            .font(.caption2.weight(.bold))
-            .padding(.horizontal, 5)
-            .padding(.vertical, 1.5)
-            .background(Capsule().fill(.black.opacity(0.62)))
-            .foregroundStyle(.white)
     }
 }
 
