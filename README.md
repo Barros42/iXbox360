@@ -264,6 +264,7 @@ swiftc -swift-version 5 Sources/Core.swift Sources/Metadata.swift Sources/Langua
 | `Tests/` | Testes e o servidor FTP de mentira |
 | `CHANGELOG.md` | O que mudou em cada versão (a versão fica no `Info.plist`) |
 | `Dependencias/` | iso2god, exploit e Bad Avatar HDD, que o `build.sh` põe dentro do app ([o que é cada um](Dependencias/README.md)) |
+| `screenshots.sh`, `make_screenshots.swift` | As capturas de tela de `docs/`, tiradas do app de verdade com discos, jogos e Xbox 360 de mentira (`./screenshots.sh`) |
 | `build.sh`, `make_icon.swift`, `make_strings.swift`, `Info.plist` | Montagem do `.app` (o `make_strings` gera os `.lproj`) |
 
 O projeto não usa Xcode nem pacotes externos: só o `swiftc` e o que já vem no macOS.
