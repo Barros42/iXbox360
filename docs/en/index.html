@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iXbox360 — prepares the external drive for the Xbox 360</title>
+<meta name="description" content="A Mac app that formats the external drive as FAT32, installs the exploit, converts ISOs and puts each game in the right place. With the Xbox 360 on, it sends games over the network through Aurora's FTP.">
+<meta name="theme-color" content="#0d0f0e">
+<link rel="canonical" href="https://barros42.github.io/iXbox360/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://barros42.github.io/iXbox360/">
+<link rel="alternate" hreflang="en" href="https://barros42.github.io/iXbox360/en/">
+<link rel="alternate" hreflang="es" href="https://barros42.github.io/iXbox360/es/">
+<link rel="alternate" hreflang="x-default" href="https://barros42.github.io/iXbox360/en/">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="iXbox360">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="iXbox360 — prepares the external drive for the Xbox 360">
+<meta property="og:description" content="Formats as FAT32, installs the exploit and puts each game in the right place. With the console on, it sends games over the network.">
+<meta property="og:url" content="https://barros42.github.io/iXbox360/en/">
+<meta property="og:image" content="https://barros42.github.io/iXbox360/jogos.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="./"><img src="../assets/favicon.png" alt="" width="34" height="34">iXbox360</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#manual">Manual</a>
+      <a href="#build">Build</a>
+      <a href="https://github.com/Barros42/iXbox360">GitHub</a>
+    </nav>
+    <nav class="langs" aria-label="Language">
+      <a href="../" lang="pt-BR" hreflang="pt-BR" title="Português">PT</a>
+      <a href="./" aria-current="page" lang="en" hreflang="en" title="English">EN</a>
+      <a href="../es/" lang="es" hreflang="es" title="Español">ES</a>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+
+<section class="hero">
+  <div class="wrap">
+    <img class="hero-icon" src="../assets/icon.png" alt="" width="144" height="144">
+    <h1>iXbox360</h1>
+    <p class="tagline">Your modded Xbox 360's external drive, ready on the Mac.</p>
+    <p class="lead">Formats the drive as FAT32, installs the exploit and puts each game in the right place. With the Xbox 360 on, it sends games over the network through Aurora's FTP and fills in the covers and descriptions that are missing.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#build">How to build</a>
+      <a class="btn" href="https://github.com/Barros42/iXbox360">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        Code on GitHub
+      </a>
+    </div>
+    <ul class="facts">
+      <li>macOS 14 Sonoma or later</li>
+      <li>Apple silicon</li>
+      <li>Português, English, Español</li>
+      <li>Just swiftc, no external packages</li>
+    </ul>
+    <figure class="shot">
+      <img src="../jogos.png" width="1400" height="644" alt="iXbox360's Games tab: Castle Crashers, a Forza Motorsport 4 DLC and both discs of Halo 3, each marked as done, with the folder it went to on the external drive.">
+    </figure>
+  </div>
+</section>
+
+<section id="features" class="section">
+  <div class="wrap">
+    <p class="eyebrow">Four tabs</p>
+    <h2>Three steps for the drive, one for the console</h2>
+    <p class="section-intro">The tabs are in the app's sidebar. The first three prepare the external drive, in that order. The fourth works with the Xbox 360 turned on, on the same network as the Mac.</p>
+
+    <ol class="tabs-grid">
+      <li><a href="#prepare-drive"><span class="badge">1</span><h3>Prepare Drive</h3><p>FAT32 with MBR, the only format the Xbox 360 reads.</p></a></li>
+      <li><a href="#exploit"><span class="badge">2</span><h3>Exploit</h3><p>Copies only what's missing and never overwrites your data.</p></a></li>
+      <li><a href="#games"><span class="badge">3</span><h3>Games</h3><p>Drag in ISOs, packages and archives: the app works out what each one is.</p></a></li>
+      <li><a href="#ftp"><span class="badge">FTP</span><h3>FTP</h3><p>Files, installed games, Bad Avatar HDD and covers in Aurora.</p></a></li>
+    </ol>
+
+    <div class="feature" id="prepare-drive">
+      <div class="feature-text">
+        <p class="eyebrow">1 · Prepare Drive</p>
+        <h3>Formatted the way the Xbox 360 reads it</h3>
+        <ul class="checks">
+          <li>Lists the connected external drives and tells you whether each one is ready.</li>
+          <li>Formats as <strong>FAT32 with an MBR table</strong>, up to 2 TB.</li>
+          <li>Before erasing, it checks the name and size again, so it doesn't format the wrong drive.</li>
+          <li>Warns you when the drive is FAT32 with GPT: the Mac accepts it, the Xbox 360 doesn't.</li>
+          <li>After formatting, it creates the <code>Games</code> folder and installs the exploit right away.</li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <img src="../preparar-disco.png" width="1400" height="1085" loading="lazy" alt="Prepare Drive tab, with the list of external drives and the button to erase and format.">
+      </figure>
+    </div>
+
+    <div class="feature flip" id="exploit">
+      <div class="feature-text">
+        <p class="eyebrow">2 · Exploit</p>
+        <h3>Installs and completes, without touching your data</h3>
+        <ul class="checks">
+          <li>Recognizes BadUpdate, XeUnshackle, Aurora, Freestyle and Dash Launch.</li>
+          <li>Copies only what's missing or changed. If the copy stops, <strong>Complete Installation</strong> picks up where it left off.</li>
+          <li>Doesn't overwrite your game list, Aurora's settings or your profiles.</li>
+          <li>Adds the games folder to Aurora on its own, with a Lua script that runs the first time Aurora opens.</li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <img src="../exploit.png" width="1400" height="1085" loading="lazy" alt="Exploit tab, showing the exploit package and what's already installed on the drive.">
+      </figure>
+    </div>
+
+    <div class="feature stack" id="games">
+      <div class="feature-text">
+        <p class="eyebrow">3 · Games</p>
+        <h3>Drag it into the window. The app does the rest.</h3>
+        <p>The app works out what each item is and sends it to the right folder, on the external drive or straight to the Xbox 360 over the network.</p>
+        <ul class="checks cols">
+          <li><strong>Multi-disc games:</strong> puts all of a game's discs in the same folder and warns you if one is missing.</li>
+          <li><strong>Two games at a time:</strong> while one is being written, the next one is already being converted.</li>
+          <li><strong>Verified copy:</strong> checks every file and deletes the <code>._</code> and <code>.DS_Store</code> files macOS leaves behind.</li>
+          <li><strong>Safe cancel:</strong> if you cancel or something fails, it deletes whatever was left half-done.</li>
+          <li><strong>Covers and info</strong> from the internet: Xbox Live, Xbox Unity and Wikidata.</li>
+        </ul>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">What you drag</th><th scope="col">What the app does</th><th scope="col">Where it goes on the drive</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Xbox 360 ISO</td><td>Converts it to Games on Demand with <a href="https://github.com/iliazeus/iso2god-rs">iso2god-rs</a></td><td><code>Games/&lt;Name&gt;/&lt;TitleID&gt;/00007000/</code></td></tr>
+            <tr><td>Install disc ISO (GTA V disc 1)</td><td>Copies the packages from inside the ISO</td><td><code>Content/&lt;profile&gt;/&lt;TitleID&gt;/00000002/</code></td></tr>
+            <tr><td><code>.zip</code>, <code>.7z</code>, <code>.rar</code>, <code>.tar.*</code></td><td>Opens it with macOS's own <code>tar</code> and handles whatever is inside</td><td>depends on the contents</td></tr>
+            <tr><td>GOD, XBLA, demo or indie package</td><td>Copies it</td><td><code>Games/&lt;Name&gt;/&lt;TitleID&gt;/&lt;type&gt;/</code></td></tr>
+            <tr><td>DLC, Title Update, save, theme</td><td>Copies it</td><td><code>Content/&lt;profile&gt;/&lt;TitleID&gt;/&lt;type&gt;/</code></td></tr>
+            <tr><td>Extracted game folder (with <code>default.xex</code>)</td><td>Copies it</td><td><code>Games/&lt;Name&gt;/</code></td></tr>
+            <tr><td>Any folder</td><td>Looks for games inside it</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="feature flip" id="ftp">
+      <div class="feature-text">
+        <p class="eyebrow">FTP</p>
+        <h3>The Xbox 360 on, on the same network as the Mac</h3>
+        <ul class="checks">
+          <li>Finds the Xbox 360 on the network, or uses the IP Aurora shows when you press <strong>Back</strong>.</li>
+          <li>Signs in with Aurora's and Freestyle's default username and password if yours don't work.</li>
+          <li>Browses the console's drives, creates folders, renames, deletes, sends and downloads, including by dragging from the Finder.</li>
+          <li>Picks up where it left off and checks the size of every file at the end.</li>
+          <li>Refuses up front what the Xbox 360 wouldn't accept, like files of 4 GB or more.</li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <img src="../ftp.png" width="1400" height="1085" loading="lazy" alt="FTP tab in Files mode, browsing the Xbox 360's folders.">
+      </figure>
+    </div>
+
+    <div class="feature">
+      <div class="feature-text">
+        <p class="eyebrow">FTP · Games</p>
+        <h3>The games installed on the console, with covers</h3>
+        <ul class="checks">
+          <li>Looks for games on its own as soon as it connects: GOD, XBLA, demos and folders with <code>default.xex</code>.</li>
+          <li>Reads only the start of each game; nothing is downloaded to build the list.</li>
+          <li>Click a game to see its details: release date, developer, format, Title ID, discs and size.</li>
+          <li>Send games by dragging them onto the list, download them to the Mac or uninstall them from the Xbox 360.</li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <img src="../ftp-jogos.png" width="1400" height="1085" loading="lazy" alt="FTP tab in Games mode: a grid with the covers of the games installed in /Hdd1/Put_Games_Here.">
+      </figure>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <p class="eyebrow">Bad Avatar HDD</p>
+        <h3>The exploit on the Xbox 360's hard drive</h3>
+        <p>Installs Bad Avatar HDD at the root of the console's hard drive, over the network, and creates the <code>Put_Games_Here</code> folder. Shows whether the package is missing, partly installed or complete, sends only what's missing and leaves Aurora's data and your profiles alone.</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Covers in Aurora</p>
+        <h3>Fills in what Aurora is missing</h3>
+        <p>The whole box cover, background, icon, banner, up to 20 screenshots and the description, straight to the Xbox 360. Backs up Aurora's database first, fills in only the empty fields and restores the original if anything doesn't arrive intact.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="manual" class="section section-alt">
+  <div class="wrap">
+    <p class="eyebrow">Manual</p>
+    <h2>From the external drive to Bad Avatar HDD</h2>
+    <p class="section-intro">In the end, the Xbox 360 opens Aurora straight from the hard drive, without an external drive. The same guide is in the app: the <strong>Manual</strong> button, or <strong>Help › iXbox360 Manual</strong> (⌘?).</p>
+
+    <ol class="manual">
+      <li><strong>Format the external drive</strong><span>In the <b>Prepare Drive</b> tab, choose the drive and click <b>Erase and Format…</b> Everything on the drive is erased.</span></li>
+      <li><strong>Install the exploit</strong><span>In the <b>Exploit</b> tab, click <b>Install Exploit</b> (if you checked that option when formatting, it's already done). Then eject the drive.</span></li>
+      <li><strong>Turn on the Xbox 360, open Aurora and enable FTP</strong><span>Connect the drive to the console. The exploit opens Aurora. Press <b>Back</b> on the controller to see the IP and connect in the <b>FTP</b> tab, with the Mac on the same network.</span></li>
+      <li><strong>Install Bad Avatar HDD</strong><span>In the <b>FTP</b> tab, click <b>Install Bad Avatar HDD…</b>, leave the drive set to <b>Hdd1</b> and click <b>Install</b>.</span></li>
+      <li><strong>Remove the external drive</strong><span>When the installation finishes, remove the drive from the Xbox 360. From now on, the exploit runs from the hard drive.</span></li>
+      <li><strong>Restart the Xbox 360</strong><span>Turn it off and on again, without the external drive.</span></li>
+      <li><strong>Test</strong><span>Bad Avatar HDD opens Aurora on its own. If it doesn't, connect the external drive, run the exploit and open <b>Install Bad Avatar HDD…</b> again: the window shows what's missing.</span></li>
+    </ol>
+
+    <div class="two-col">
+      <div>
+        <h3>After that, the games</h3>
+        <ul class="checks">
+          <li>In Aurora, in <strong>Settings › Content › Scan Paths</strong>, add <code>Hdd1:\Put_Games_Here</code>.</li>
+          <li>Send the games from the <b>Games</b> tab, with <strong>Send to: Xbox 360 over the network</strong>.</li>
+          <li>In the <b>FTP</b> tab, in <b>Games</b> mode, see the installed games, download them to the Mac or uninstall them.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Or play from the external drive</h3>
+        <p>Without installing anything on the hard drive: do steps 1 and 2, drag the games into the <b>Games</b> tab and click <b>Convert</b>. At the end, the drive looks like this:</p>
+<pre><code>XBOX360/                    ← FAT32, MBR
+├── launch.ini, BadUpdatePayload/, …
+├── Games/
+│   ├── Halo 3/
+│   │   └── 4D5307E6/00007000/   ← both discs
+│   └── Castle Crashers/
+│       └── 58410A0E/000D0000/
+└── Content/
+    └── 0000000000000000/
+        └── 4D530910/
+            ├── 00000002/       ← DLC
+            └── 000B0000/       ← Title Update</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="build" class="section">
+  <div class="wrap">
+    <p class="eyebrow">Build</p>
+    <h2>From source to app in one command</h2>
+    <p class="section-intro">The project uses neither Xcode nor external packages: only <code>swiftc</code> and what already comes with macOS.</p>
+
+    <div class="build">
+      <div>
+        <h3>Requirements</h3>
+        <ul class="checks">
+          <li>A Mac with Apple silicon (M1 or later) and macOS 14 Sonoma or later.</li>
+          <li>Xcode Command Line Tools: <code>xcode-select --install</code>.</li>
+          <li><a href="https://github.com/iliazeus/iso2god-rs/releases">iso2god-rs</a>, which converts the ISOs.</li>
+          <li>The exploit package and Bad Avatar HDD are optional and aren't in the repository: you get them separately, depending on your console.</li>
+        </ul>
+      </div>
+      <div>
+        <ol>
+          <li>Download the repository:
+<pre><code>git clone https://github.com/Barros42/iXbox360.git
+cd iXbox360</code></pre>
+          </li>
+          <li>Put the dependencies in <code>Dependencias/</code>, each in a <code>&lt;name&gt;_&lt;version&gt;</code> folder:
+<pre><code>Dependencias/
+├── iso2god_1.8.0/iso2god   ← required
+├── bad_avatar_1.3/         ← exploit (optional)
+└── bad_avatar_hdd_1.01/    ← Bad Avatar HDD (optional)</code></pre>
+          </li>
+          <li>Build:
+<pre><code>./build.sh</code></pre>
+            <p class="note">The app ends up in <code>../iXbox360.app</code>. Put it in Applications: in other folders, macOS asks for permission after every build. Details and the <code>build.sh</code> variables are in the <a href="https://github.com/Barros42/iXbox360/blob/main/README.en.md#how-to-build">README</a>.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="acknowledgments" class="section section-alt">
+  <div class="wrap">
+    <p class="eyebrow">Acknowledgments</p>
+    <h2>Built on other people's work</h2>
+    <div class="thanks">
+      <div>
+        <h3>Projects iXbox360 depends on</h3>
+        <ul>
+          <li><a href="https://github.com/iliazeus/iso2god-rs">iso2god-rs</a>, by iliazeus (MIT license): converts the ISOs to Games on Demand. The app ships with iso2god inside it.</li>
+          <li><a href="https://github.com/shutterbug2000/ABadAvatar">ABadAvatar</a>, by shutterbug2000: the exploit Bad Avatar HDD is based on.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Credits</h3>
+        <ul>
+          <li><a href="https://github.com/XboxUnity/AuroraAssetEditor">AuroraAssetEditor</a>: reference for Aurora's cover format.</li>
+          <li><a href="https://consolemods.org/wiki/Xbox_360:Aurora">ConsoleMods Wiki</a>: information about Aurora's and Freestyle's FTP.</li>
+          <li>Covers and info: Xbox Live catalog, Xbox Unity and Wikidata.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>
+      <h2>Disclaimer</h2>
+      <p>This project isn't affiliated with Microsoft or with the Aurora, Freestyle, BadUpdate or XeUnshackle teams. Xbox and Xbox 360 are trademarks of Microsoft. The repository includes no exploit and no games: use it with games you own. Formatting erases everything on the drive. Use at your own risk; the software comes with no warranty.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="https://github.com/Barros42/iXbox360">Code on GitHub</a></li>
+      <li><a href="https://github.com/Barros42/iXbox360/blob/main/CHANGELOG.md">What's new in each version</a></li>
+      <li><a href="https://github.com/Barros42/iXbox360/issues">Issues and suggestions</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

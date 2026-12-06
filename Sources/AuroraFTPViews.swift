@@ -209,7 +209,7 @@ struct AuroraFTPSheet: View {
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 5)
-        .help("\(game.item.name) · \(AuroraFTP.folder(for: game.item))")
+        .help(game.item.name + " · " + AuroraFTP.folder(for: game.item))
     }
 
     /// ✓ já tem · ↓ vai receber · – falta, mas não foi pedido (ou o jogo está desmarcado).

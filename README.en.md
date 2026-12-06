@@ -2,7 +2,7 @@
 
 [Português](README.md) · **English** · [Español](README.es.md)
 
-A Mac app that prepares an external drive for a modded Xbox 360. It formats the drive as FAT32, installs the exploit and puts each game in the right place. ISO is just one of the formats it accepts. With the Xbox 360 turned on, it also sends games and files over the network, through Aurora's FTP, and shows the games that are already installed.
+A Mac app that prepares an external drive for a modded Xbox 360. It formats the drive as FAT32, installs the exploit and puts each game in the right place. ISO is just one of the formats it accepts. With the Xbox 360 turned on, it also sends games and files over the network, through Aurora's FTP, shows the games that are already installed and fills in the covers and descriptions missing in Aurora.
 
 ![Games tab: each item shows where it went on the drive](docs/jogos.png)
 
@@ -91,6 +91,15 @@ With the Xbox 360 connected, the **Install Bad Avatar HDD…** button copies the
 - **Check first:** shows whether the package is not installed, partly installed or complete, and sends only what's missing or changed.
 - **Doesn't overwrite your data:** Aurora's data (`Data` folders and `.db` databases) and the profiles in `Content` stay as they are.
 - **Pick up where it left off:** if the installation stops partway, installing again finishes the job.
+
+The **Covers in Aurora…** button adds whatever Aurora's games are missing, straight to the Xbox 360, over the network:
+
+- **What goes in:** cover (the whole box: front, spine and back), background, icon and banner, screenshots (up to 20), and description, developer, publisher and release date. You can uncheck what you don't want and choose the games.
+- **Where it comes from:** the internet, by Title ID: the Xbox Live catalog and Xbox Unity, as in the Games tab.
+- **Where it goes:** the app reads the game list of the Aurora that's running (Aurora's FTP shows its own folder as `/Game`). Images go to `/Game/Data/GameData/<TitleID>_<Id>/`, in Aurora's format.
+- **Descriptions:** they live in Aurora's database (`Content.db`). The app downloads the database, keeps a copy in `~/Library/Application Support/iXbox360/Backups`, fills in only the empty fields, sends it back and checks it. If the database doesn't arrive identical, the original goes back to the Xbox 360. If Aurora is writing to the database at that moment, the app leaves it alone.
+- **Afterwards:** restart Aurora to see the new covers and descriptions.
+- Only games Aurora has already scanned show up. A game that just arrived enters the list after Aurora scans its folder.
 
 ### Languages
 
@@ -218,7 +227,7 @@ XBOX360/                       ← FAT32, MBR
 The tests run without Xcode. With `-` in place of the ISO, they create a minimal ISO on their own:
 
 ```sh
-swiftc -swift-version 5 Sources/Core.swift Sources/Metadata.swift Sources/Language.swift Sources/Aurora.swift \
+swiftc -swift-version 5 Sources/Core.swift Sources/Metadata.swift Sources/Language.swift Sources/Aurora.swift Sources/AuroraFTP.swift \
   Sources/AuroraScript.swift Sources/Content.swift Sources/Exploit.swift Sources/DiskPrep.swift Sources/FTP.swift Sources/FTPLibrary.swift \
   Sources/FTPInstall.swift Sources/InstallDisc.swift Tests/*.swift -o /tmp/ixbox360-testes
 /tmp/ixbox360-testes "$PWD/Dependencias/iso2god_1.8.0/iso2god" - "$(mktemp -d)" --sem-internet
@@ -244,6 +253,7 @@ swiftc -swift-version 5 Sources/Core.swift Sources/Metadata.swift Sources/Langua
 | `Sources/Exploit.swift` | Exploit package: what's missing, what changed, what must not be overwritten |
 | `Sources/Content.swift` | Xbox 360 packages (GOD, XBLA, DLC, TU) and finding games in folders |
 | `Sources/Aurora.swift` | Aurora covers and database |
+| `Sources/AuroraFTP.swift` | Covers and descriptions in the Xbox 360's Aurora, over the network |
 | `Sources/Metadata.swift` | Cover and info from the internet |
 | `Sources/FTP.swift` | FTP client and finding the Xbox 360 on the network |
 | `Sources/FTPLibrary.swift` | Finding the games installed on the Xbox 360 over FTP, and paths for sending games |

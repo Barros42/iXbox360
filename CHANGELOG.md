@@ -6,6 +6,22 @@ O número da versão aparece ao lado do nome do app, na primeira linha do log e 
 - O do meio muda quando entra coisa nova.
 - O último muda quando só há correções.
 
+## 2.8.0 — 6 de dezembro de 2026
+
+**Novidades**
+
+- **Capas no Aurora pela rede:** na aba **FTP**, com o Xbox 360 conectado, o botão **Capas no Aurora…** completa os jogos que estão sem capa no Aurora, direto no console, sem tirar o disco.
+  - A janela mostra os jogos da lista do Aurora e o que cada um já tem: capa, fundo, ícone e banner, screenshots e descrição. Dá para escolher o que colocar e desmarcar jogos.
+  - As imagens vêm da internet pelo Title ID (catálogo da Xbox Live e Xbox Unity) e vão para a pasta do Aurora no Xbox 360, no formato dele. A capa é a caixa inteira (frente, lombada e verso).
+  - Também entram a descrição, a desenvolvedora, a publisher e a data de lançamento, só onde estão vazias. Antes de mexer no banco do Aurora, o app guarda uma cópia dele no Mac (em `~/Library/Application Support/iXbox360/Backups`). Depois de mandar, confere o banco; se não chegou igual, põe o original de volta.
+  - O progresso aparece embaixo da janela, como nos envios, e dá para cancelar.
+  - No fim, reinicie o Aurora para ver as capas e as descrições novas.
+- **Mais screenshots:** cada jogo recebe até 20 screenshots (antes eram 8), também no **Preparar no Aurora** do disco externo.
+
+**Mudanças**
+
+- Com a janela estreita, o botão **Desconectar** da aba FTP mostra só o ícone, para os outros botões caberem inteiros.
+
 ## 2.7.0 — 5 de dezembro de 2026
 
 **Novidades**

@@ -92,7 +92,7 @@ extension AppModel {
         busy = .ftp
         overallProgress = 0
         taskDetail = ""
-        statusText = String(localized: "Aurora: jogo 1 de \(plan.count) — \(plan[0].game.item.name)")
+        statusText = String(localized: "Aurora: jogo \(1) de \(plan.count) — \(plan[0].game.item.name)")
         Task {
             await runAuroraFTP(plan, items: items, client: client)
             overallProgress = nil

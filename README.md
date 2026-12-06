@@ -2,9 +2,9 @@
 
 **Português** · [English](README.en.md) · [Español](README.es.md)
 
-App para Mac que prepara um disco externo para o Xbox 360 desbloqueado. Ele formata o disco em FAT32, instala o exploit e coloca cada jogo no lugar certo. O ISO é só um dos formatos aceitos. Com o Xbox 360 ligado, também manda jogos e arquivos pela rede, pelo FTP do Aurora, e mostra os jogos que já estão instalados.
+App para Mac que prepara um disco externo para o Xbox 360 desbloqueado. Ele formata o disco em FAT32, instala o exploit e coloca cada jogo no lugar certo. O ISO é só um dos formatos aceitos. Com o Xbox 360 ligado, também manda jogos e arquivos pela rede, pelo FTP do Aurora, mostra os jogos que já estão instalados e completa as capas e as descrições que faltam no Aurora.
 
-*In English: a macOS app (UI in Brazilian Portuguese, English and Spanish) that prepares an external drive for a modded Xbox 360. It formats the drive as FAT32/MBR, copies the exploit files, converts ISOs to Games on Demand with iso2god-rs, places GOD/XBLA/DLC/Title Update packages in the right folders, and works with the console over Aurora's FTP: browse files, list the installed games with covers, send games over the network, and install ABadAvatarHDD onto the console's hard drive.*
+*In English: a macOS app (UI in Brazilian Portuguese, English and Spanish) that prepares an external drive for a modded Xbox 360. It formats the drive as FAT32/MBR, copies the exploit files, converts ISOs to Games on Demand with iso2god-rs, places GOD/XBLA/DLC/Title Update packages in the right folders, and works with the console over Aurora's FTP: browse files, list the installed games with covers, send games over the network, install ABadAvatarHDD onto the console's hard drive, and fill in missing covers, screenshots and descriptions in Aurora.*
 
 ![Aba Jogos: cada item mostra para onde foi no disco](docs/jogos.png)
 
@@ -93,6 +93,15 @@ Com o Xbox 360 conectado, o botão **Instalar Bad Avatar HDD…** copia a pasta 
 - **Conferir antes:** mostra se o pacote não está instalado, está instalado em parte ou está completo, e manda só o que falta ou mudou.
 - **Não sobrescrever o que é seu:** os dados do Aurora (pastas `Data` e bancos `.db`) e os perfis em `Content` ficam como estão.
 - **Continuar de onde parou:** se a instalação parar no meio, instalar de novo termina o serviço.
+
+O botão **Capas no Aurora…** coloca nos jogos do Aurora o que estiver faltando, direto no Xbox 360, pela rede:
+
+- **O que entra:** capa (a caixa inteira: frente, lombada e verso), fundo, ícone e banner, screenshots (até 20) e descrição, desenvolvedora, publisher e data de lançamento. Dá para desmarcar o que você não quiser e escolher os jogos.
+- **De onde vem:** da internet, pelo Title ID: catálogo da Xbox Live e Xbox Unity, como na aba Jogos.
+- **Para onde vai:** o app lê a lista de jogos do Aurora que está aberto (o FTP do Aurora mostra a pasta dele como `/Game`). As imagens vão para `/Game/Data/GameData/<TitleID>_<Id>/`, no formato do Aurora.
+- **Descrições:** ficam no banco do Aurora (`Content.db`). O app baixa o banco, guarda uma cópia em `~/Library/Application Support/iXbox360/Backups`, preenche só os campos vazios, manda de volta e confere. Se o banco não chegar igual, o original volta para o Xbox 360. Se o Aurora estiver gravando no banco naquela hora, o app não mexe nele.
+- **Depois:** reinicie o Aurora para ver as capas e as descrições novas.
+- Só aparecem os jogos que o Aurora já escaneou. Um jogo que acabou de chegar entra na lista depois que o Aurora escaneia a pasta dele.
 
 ### Idiomas
 
@@ -220,7 +229,7 @@ XBOX360/                       ← FAT32, MBR
 Os testes rodam sem o Xcode. Com `-` no lugar do ISO, eles criam um ISO mínimo sozinhos:
 
 ```sh
-swiftc -swift-version 5 Sources/Core.swift Sources/Metadata.swift Sources/Language.swift Sources/Aurora.swift \
+swiftc -swift-version 5 Sources/Core.swift Sources/Metadata.swift Sources/Language.swift Sources/Aurora.swift Sources/AuroraFTP.swift \
   Sources/AuroraScript.swift Sources/Content.swift Sources/Exploit.swift Sources/DiskPrep.swift Sources/FTP.swift Sources/FTPLibrary.swift \
   Sources/FTPInstall.swift Sources/InstallDisc.swift Tests/*.swift -o /tmp/ixbox360-testes
 /tmp/ixbox360-testes "$PWD/Dependencias/iso2god_1.8.0/iso2god" - "$(mktemp -d)" --sem-internet
@@ -246,6 +255,7 @@ swiftc -swift-version 5 Sources/Core.swift Sources/Metadata.swift Sources/Langua
 | `Sources/Exploit.swift` | Pacote do exploit: o que falta, o que mudou, o que não pode ser sobrescrito |
 | `Sources/Content.swift` | Pacotes do Xbox 360 (GOD, XBLA, DLC, TU) e busca de jogos em pastas |
 | `Sources/Aurora.swift` | Capas e banco de dados do Aurora |
+| `Sources/AuroraFTP.swift` | Capas e descrições no Aurora do Xbox 360, pela rede |
 | `Sources/Metadata.swift` | Capa e informações pela internet |
 | `Sources/FTP.swift` | Cliente FTP e busca do Xbox 360 na rede |
 | `Sources/FTPLibrary.swift` | Busca dos jogos instalados no Xbox 360 pelo FTP e caminhos para mandar jogos |

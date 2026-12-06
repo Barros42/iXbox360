@@ -2,7 +2,7 @@
 
 [Português](README.md) · [English](README.en.md) · **Español**
 
-App para Mac que prepara un disco externo para la Xbox 360 desbloqueada. Formatea el disco en FAT32, instala el exploit y coloca cada juego en su sitio. El ISO es solo uno de los formatos admitidos. Con la Xbox 360 encendida, también envía juegos y archivos por la red, a través del FTP de Aurora, y muestra los juegos que ya están instalados.
+App para Mac que prepara un disco externo para la Xbox 360 desbloqueada. Formatea el disco en FAT32, instala el exploit y coloca cada juego en su sitio. El ISO es solo uno de los formatos admitidos. Con la Xbox 360 encendida, también envía juegos y archivos por la red, a través del FTP de Aurora, muestra los juegos que ya están instalados y completa las carátulas y descripciones que faltan en Aurora.
 
 ![Pestaña Juegos: cada elemento muestra adónde ha ido en el disco](docs/jogos.png)
 
@@ -91,6 +91,15 @@ Con la Xbox 360 conectada, el botón **Instalar Bad Avatar HDD…** copia la car
 - **Comprobar antes:** muestra si el paquete no está instalado, está instalado en parte o está completo, y envía solo lo que falta o ha cambiado.
 - **No sobrescribir lo que es tuyo:** los datos de Aurora (carpetas `Data` y bases de datos `.db`) y los perfiles de `Content` se quedan como están.
 - **Continuar donde se quedó:** si la instalación se detiene a medias, al volver a instalar se termina el trabajo.
+
+El botón **Carátulas en Aurora…** añade a los juegos de Aurora lo que les falte, directamente en la Xbox 360, por la red:
+
+- **Qué se añade:** carátula (la caja entera: portada, lomo y contraportada), fondo, icono y banner, capturas (hasta 20) y descripción, desarrolladora, distribuidora y fecha de lanzamiento. Puedes desmarcar lo que no quieras y elegir los juegos.
+- **De dónde viene:** de internet, por el Title ID: el catálogo de Xbox Live y Xbox Unity, como en la pestaña Juegos.
+- **Adónde va:** la app lee la lista de juegos de Aurora abierto (el FTP de Aurora muestra su propia carpeta como `/Game`). Las imágenes van a `/Game/Data/GameData/<TitleID>_<Id>/`, en el formato de Aurora.
+- **Descripciones:** están en la base de datos de Aurora (`Content.db`). La app descarga la base de datos, guarda una copia en `~/Library/Application Support/iXbox360/Backups`, rellena solo los campos vacíos, la vuelve a enviar y la comprueba. Si la base de datos no llega idéntica, el original vuelve a la Xbox 360. Si Aurora está escribiendo en la base de datos en ese momento, la app no la toca.
+- **Después:** reinicia Aurora para ver las carátulas y descripciones nuevas.
+- Solo aparecen los juegos que Aurora ya ha escaneado. Un juego que acaba de llegar entra en la lista cuando Aurora escanea su carpeta.
 
 ### Idiomas
 
@@ -218,7 +227,7 @@ XBOX360/                       ← FAT32, MBR
 Las pruebas se ejecutan sin Xcode. Con `-` en lugar del ISO, crean ellas mismas un ISO mínimo:
 
 ```sh
-swiftc -swift-version 5 Sources/Core.swift Sources/Metadata.swift Sources/Language.swift Sources/Aurora.swift \
+swiftc -swift-version 5 Sources/Core.swift Sources/Metadata.swift Sources/Language.swift Sources/Aurora.swift Sources/AuroraFTP.swift \
   Sources/AuroraScript.swift Sources/Content.swift Sources/Exploit.swift Sources/DiskPrep.swift Sources/FTP.swift Sources/FTPLibrary.swift \
   Sources/FTPInstall.swift Sources/InstallDisc.swift Tests/*.swift -o /tmp/ixbox360-testes
 /tmp/ixbox360-testes "$PWD/Dependencias/iso2god_1.8.0/iso2god" - "$(mktemp -d)" --sem-internet
@@ -244,6 +253,7 @@ swiftc -swift-version 5 Sources/Core.swift Sources/Metadata.swift Sources/Langua
 | `Sources/Exploit.swift` | Paquete del exploit: lo que falta, lo que ha cambiado, lo que no se puede sobrescribir |
 | `Sources/Content.swift` | Paquetes de Xbox 360 (GOD, XBLA, DLC, TU) y búsqueda de juegos en carpetas |
 | `Sources/Aurora.swift` | Carátulas y base de datos de Aurora |
+| `Sources/AuroraFTP.swift` | Carátulas y descripciones en Aurora de la Xbox 360, por la red |
 | `Sources/Metadata.swift` | Carátula e información desde internet |
 | `Sources/FTP.swift` | Cliente FTP y búsqueda de la Xbox 360 en la red |
 | `Sources/FTPLibrary.swift` | Búsqueda de los juegos instalados en la Xbox 360 por FTP y rutas para enviar juegos |

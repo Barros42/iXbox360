@@ -464,15 +464,27 @@ struct FTPConnectionBar: View {
     }
 
     var body: some View {
+        // janela estreita: "Desconectar" vira só o ícone, para os outros botões caberem inteiros
+        ViewThatFits(in: .horizontal) {
+            bar(compact: false)
+            bar(compact: true)
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 7)
+        .background(RoundedRectangle(cornerRadius: 8).fill(Color.app.opacity(0.08)))
+    }
+
+    private func bar(compact: Bool) -> some View {
         HStack(spacing: 10) {
             Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.app)
             VStack(alignment: .leading, spacing: 1) {
-                Text("Conectado ao Xbox 360 em \(model.ftpHost)").fontWeight(.medium)
+                Text("Conectado ao Xbox 360 em \(model.ftpHost)").fontWeight(.medium).lineLimit(2)
                 if case .connected(let banner) = model.ftpState, !banner.isEmpty {
                     Text(banner).font(.caption).foregroundStyle(.secondary).lineLimit(1)
                 }
             }
-            Spacer()
+            .layoutPriority(-1)
+            Spacer(minLength: 0)
             Picker("Mostrar", selection: $model.ftpMode) {
                 Label("Arquivos", systemImage: "folder").tag(FTPMode.files)
                 Label(gamesTitle, systemImage: "square.grid.2x2").tag(FTPMode.games)
@@ -481,27 +493,35 @@ struct FTPConnectionBar: View {
             .labelsHidden()
             .fixedSize()
             .help("Arquivos: navegar, mandar e baixar. Jogos: os jogos instalados, com capa e informações.")
-            Spacer()
+            Spacer(minLength: 0)
             Button { model.openAuroraFTP() } label: {
                 Label("Capas no Aurora…", systemImage: "photo.on.rectangle.angled")
             }
+            .fixedSize()
             .disabled(transferring)
             .help("Coloca capa, fundo, ícone, screenshots e descrição nos jogos do Aurora que estão sem, buscando na internet")
             Button { model.openBadAvatar() } label: {
                 Label("Instalar Bad Avatar HDD…", systemImage: "externaldrive.badge.plus")
             }
+            .fixedSize()
             .disabled(transferring)
             .help("Copia a pasta Bad Avatar HDD para a raiz do HD do Xbox 360 (Hdd1 ou outro disco)")
             Button { model.ftpDisconnect() } label: {
                 Label("Desconectar", systemImage: "xmark.circle")
+                    .labelStyle(compact ? AnyLabelStyle(.iconOnly) : AnyLabelStyle(.titleAndIcon))
             }
+            .fixedSize()
             .disabled(transferring)
-            .help(transferring ? "Espere terminar o envio" : "")
+            .help(transferring ? String(localized: "Espere terminar o envio") : compact ? String(localized: "Desconectar") : "")
         }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 7)
-        .background(RoundedRectangle(cornerRadius: 8).fill(Color.app.opacity(0.08)))
     }
+}
+
+/// Para trocar o estilo do Label conforme o espaço.
+struct AnyLabelStyle: LabelStyle {
+    private let make: (Configuration) -> AnyView
+    init<S: LabelStyle>(_ style: S) { make = { AnyView(Label($0).labelStyle(style)) } }
+    func makeBody(configuration: Configuration) -> some View { make(configuration) }
 }
 
 // MARK: - Jogos instalados
