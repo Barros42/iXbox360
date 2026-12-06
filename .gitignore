@@ -1,0 +1,10 @@
+# gerado pelo build.sh
+build/
+*.app
+
+# macOS
+.DS_Store
+._*
+
+# não vão para o repositório: iso2god, exploit e Bad Avatar HDD (cada um baixa o seu)
+Dependencias/

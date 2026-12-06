@@ -1,0 +1,20 @@
+{
+  "en": {
+    "NSDesktopFolderUsageDescription": "iXbox360 reads your games and the exploit and saves the converted games to the folder you choose.",
+    "NSDocumentsFolderUsageDescription": "iXbox360 reads your games and the exploit and saves the converted games to the folder you choose.",
+    "NSDownloadsFolderUsageDescription": "iXbox360 reads your games and the exploit and saves the converted games to the folder you choose.",
+    "NSLocalNetworkUsageDescription": "iXbox360 connects to the Xbox 360's FTP server (Aurora or Freestyle) on your network to send and download files.",
+    "NSRemovableVolumesUsageDescription": "iXbox360 prepares the external drive for the Xbox 360: it formats it, installs the exploit and copies the games.",
+    "Imagem ISO de Xbox 360": "Xbox 360 ISO image",
+    "Arquivo compactado com ISO de Xbox 360": "Compressed archive with an Xbox 360 ISO"
+  },
+  "es": {
+    "NSDesktopFolderUsageDescription": "iXbox360 lee los juegos y el exploit y guarda los juegos convertidos en la carpeta que elijas.",
+    "NSDocumentsFolderUsageDescription": "iXbox360 lee los juegos y el exploit y guarda los juegos convertidos en la carpeta que elijas.",
+    "NSDownloadsFolderUsageDescription": "iXbox360 lee los juegos y el exploit y guarda los juegos convertidos en la carpeta que elijas.",
+    "NSLocalNetworkUsageDescription": "iXbox360 se conecta al FTP de la Xbox 360 (Aurora o Freestyle) en tu red para enviar y descargar archivos.",
+    "NSRemovableVolumesUsageDescription": "iXbox360 prepara el disco externo para la Xbox 360: lo formatea, instala el exploit y copia los juegos.",
+    "Imagem ISO de Xbox 360": "Imagen ISO de Xbox 360",
+    "Arquivo compactado com ISO de Xbox 360": "Archivo comprimido con un ISO de Xbox 360"
+  }
+}
