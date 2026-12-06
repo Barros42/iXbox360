@@ -105,6 +105,16 @@ The **Covers in Aurora…** button adds whatever Aurora's games are missing, str
 
 The app is available in Brazilian Portuguese, English (US) and Spanish (Spain). By default, it follows the macOS language; if macOS is set to another language, it opens in English. To change it: **iXbox360 › Settings…** (⌘,) › **Language**, then **Reopen Now**.
 
+## Download
+
+The ready-to-use app is on [Releases](https://github.com/Barros42/iXbox360/releases/latest), with iso2god, the exploit and Bad Avatar HDD inside it:
+
+1. Under **Assets**, download `iXbox360-<version>.zip` and open it. You get **iXbox360.app**.
+2. Drag the app to the **Applications** folder.
+3. Open the app. The first time, macOS won't open it and says it can't verify the app, because it isn't signed with an Apple certificate. Go to **System Settings › Privacy & Security**, scroll to the bottom and click **Open Anyway**. Or, in Terminal: `xattr -dr com.apple.quarantine /Applications/iXbox360.app`.
+
+To build it yourself, see [How to build](#how-to-build).
+
 ## Requirements
 
 - A Mac with Apple silicon (M1 or later) and **macOS 14 Sonoma** or later.
@@ -170,6 +180,21 @@ The number at the end of the folder name is the package version. To update a dep
 - **Put the app in Applications.** On the Desktop or in Documents or Downloads, macOS asks for permission even for the app to read what's inside it. Because the app is only signed locally, this permission is requested again after every build. If it's denied, the app shows a warning with a button that opens System Settings.
 - To format a drive, macOS may ask for the administrator password.
 - In the FTP tab, macOS asks whether the app can access the local network. You need to allow it.
+
+### Publishing a version
+
+1. Bump the version in `Info.plist` (`CFBundleShortVersionString` and `CFBundleVersion`) and write its entry in `CHANGELOG.md`: it becomes the release text.
+2. Commit and push to GitHub.
+3. Push the version tag:
+
+   ```sh
+   git tag v2.8.0
+   git push origin v2.8.0
+   ```
+
+   The **Release** workflow (`.github/workflows/release.yml`) runs the tests on a GitHub Mac, builds the app with `release.sh` and publishes the release with `iXbox360-<version>.zip` and the notes. Follow it in the **Actions** tab.
+
+Without GitHub Actions, `./release.sh` builds the `.zip` and the notes in `build/release/`, and `./release.sh --publicar` also creates the release. For that, [gh](https://cli.github.com) must be logged in to an account with permission on the repository.
 
 ## How to use
 
@@ -262,6 +287,8 @@ swiftc -swift-version 5 Sources/Core.swift Sources/Metadata.swift Sources/Langua
 | `Tests/` | Tests and the fake FTP server |
 | `CHANGELOG.md` | What changed in each version (the version is in `Info.plist`) |
 | `Dependencias/` | iso2god, the exploit and Bad Avatar HDD, which `build.sh` puts inside the app ([what each one is](Dependencias/README.md)) |
+| `release.sh` | Builds a version's `.zip` and notes and publishes the release (`./release.sh --publicar`) |
+| `.github/workflows/release.yml` | Publishes the release when a `v<version>` tag arrives |
 | `screenshots.sh`, `make_screenshots.swift` | The screenshots in `docs/`, taken from the real app with fake drives, games and Xbox 360 (`./screenshots.sh`) |
 | `build.sh`, `make_icon.swift`, `make_strings.swift`, `Info.plist` | Building the `.app` (`make_strings` generates the `.lproj` folders) |
 

@@ -1,0 +1,67 @@
+# Publica uma versão do app na aba Releases do GitHub.
+#
+# Quando chega uma tag v<versão> (por exemplo v2.8.0), um Mac do GitHub roda os testes, compila o app com o
+# release.sh e cria o release com o iXbox360-<versão>.zip e as notas da versão (a entrada dela no CHANGELOG.md).
+# A tag tem que bater com a versão do Info.plist.
+#
+#   git tag v2.8.0
+#   git push origin v2.8.0
+#
+# Em Actions › Release › Run workflow, ele só compila: o .zip fica como artefato da execução, sem publicar nada.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  release:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Conferir a versão
+        id: versao
+        run: |
+          swiftc --version
+          versao=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Info.plist)
+          echo "versao=$versao" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "v$versao" ]]; then
+            echo "::error::A tag $GITHUB_REF_NAME não bate com a versão do Info.plist ($versao). A tag deveria ser v$versao."
+            exit 1
+          fi
+
+      - name: Testes
+        run: |
+          testes="$RUNNER_TEMP/ixbox360-testes"
+          swiftc -swift-version 5 Sources/Core.swift Sources/Metadata.swift Sources/Language.swift Sources/Aurora.swift Sources/AuroraFTP.swift \
+            Sources/AuroraScript.swift Sources/Content.swift Sources/Exploit.swift Sources/DiskPrep.swift Sources/FTP.swift Sources/FTPLibrary.swift \
+            Sources/FTPInstall.swift Sources/InstallDisc.swift Tests/*.swift -o "$testes"
+          iso2god=( "$PWD"/Dependencias/iso2god_[0-9]*/iso2god )
+          "$testes" "${iso2god[${#iso2god[@]}-1]}" - "$(mktemp -d)" --sem-internet
+
+      - name: Compilar e publicar
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./release.sh --publicar
+
+      - name: Compilar
+        if: github.ref_type != 'tag'
+        run: ./release.sh
+
+      - name: Guardar o .zip
+        if: github.ref_type != 'tag'
+        uses: actions/upload-artifact@v4
+        with:
+          name: iXbox360-${{ steps.versao.outputs.versao }}
+          path: build/release/
+          retention-days: 14

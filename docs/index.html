@@ -32,6 +32,7 @@
     <nav class="nav" aria-label="Seções">
       <a href="#recursos">Recursos</a>
       <a href="#manual">Manual</a>
+      <a href="#baixar">Baixar</a>
       <a href="#compilar">Compilar</a>
       <a href="https://github.com/Barros42/iXbox360">GitHub</a>
     </nav>
@@ -52,7 +53,7 @@
     <p class="tagline">O disco externo do Xbox 360 desbloqueado, pronto no Mac.</p>
     <p class="lead">Formata o disco em FAT32, instala o exploit e coloca cada jogo no lugar certo. Com o Xbox 360 ligado, manda jogos pela rede, pelo FTP do Aurora, e completa as capas e as descrições que faltam.</p>
     <div class="cta">
-      <a class="btn btn-primary" href="#compilar">Como compilar</a>
+      <a class="btn btn-primary" href="#baixar">Baixar o app</a>
       <a class="btn" href="https://github.com/Barros42/iXbox360">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
         Código no GitHub
@@ -240,7 +241,37 @@
   </div>
 </section>
 
-<section id="compilar" class="section">
+<section id="baixar" class="section">
+  <div class="wrap">
+    <p class="eyebrow">Baixar</p>
+    <h2>O app pronto para usar</h2>
+    <p class="section-intro">Cada versão sai na página de Releases do GitHub, com o iso2god, o exploit e o Bad Avatar HDD dentro do app.</p>
+
+    <div class="build">
+      <div>
+        <h3>Requisitos</h3>
+        <ul class="checks">
+          <li>Mac com Apple Silicon (M1 ou mais novo).</li>
+          <li>macOS 14 Sonoma ou mais novo.</li>
+        </ul>
+        <div class="cta cta-left">
+          <a class="btn btn-primary" href="https://github.com/Barros42/iXbox360/releases/latest">Baixar do GitHub</a>
+        </div>
+      </div>
+      <div>
+        <ol>
+          <li>Em <b>Assets</b>, baixe o <code>iXbox360-&lt;versão&gt;.zip</code> e abra: sai o <b>iXbox360.app</b>.</li>
+          <li>Arraste o app para a pasta <b>Aplicativos</b>.</li>
+          <li>Abra o app. Na primeira vez, o macOS não abre e avisa que não consegue verificar o app, porque ele não é assinado com um certificado da Apple. Vá em <b>Ajustes do Sistema › Privacidade e Segurança</b>, desça até o fim e clique em <b>Abrir Mesmo Assim</b>.
+            <p class="note">Ou, pelo Terminal: <code>xattr -dr com.apple.quarantine /Applications/iXbox360.app</code></p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="compilar" class="section section-alt">
   <div class="wrap">
     <p class="eyebrow">Compilar</p>
     <h2>Do código ao app em um comando</h2>
@@ -277,7 +308,7 @@ cd iXbox360</code></pre>
   </div>
 </section>
 
-<section id="agradecimentos" class="section section-alt">
+<section id="agradecimentos" class="section">
   <div class="wrap">
     <p class="eyebrow">Agradecimentos</p>
     <h2>Feito em cima do trabalho de outras pessoas</h2>

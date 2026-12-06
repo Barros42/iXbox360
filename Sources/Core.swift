@@ -66,16 +66,20 @@ struct GameInfo: Equatable {
 // MARK: - iso2god
 
 enum Iso2God {
-    /// Procura o executável: dentro do app, ao lado do app ou no Homebrew.
     /// Onde o app procura o iso2god: dentro dele (Contents/Helpers), ao lado dele, ou no Homebrew.
     static func locate() -> URL? {
         let bundle = Bundle.main.bundleURL
+        let embutido = bundle.appendingPathComponent("Contents/Helpers/iso2god")
         let candidates: [URL] = [
-            bundle.appendingPathComponent("Contents/Helpers/iso2god"),
+            embutido,
             bundle.deletingLastPathComponent().appendingPathComponent("iso2god"),
             URL(fileURLWithPath: "/opt/homebrew/bin/iso2god"),
             URL(fileURLWithPath: "/usr/local/bin/iso2god"),
         ]
+        // O app baixado do GitHub vem com a marca de quarentena em todos os arquivos, e o macOS segura o iso2god
+        // antes de ele começar a rodar. Se o app está aberto, a pessoa já liberou o app: o iso2god que vem dentro
+        // dele vale o mesmo. Só o de dentro do app; os outros são de quem os instalou.
+        removexattr(embutido.path, "com.apple.quarantine", 0)
         return candidates.first { FileManager.default.isExecutableFile(atPath: $0.path) }
     }
 

@@ -17,12 +17,16 @@ O número da versão aparece ao lado do nome do app, na primeira linha do log e 
   - O progresso aparece embaixo da janela, como nos envios, e dá para cancelar.
   - No fim, reinicie o Aurora para ver as capas e as descrições novas.
 - **Mais screenshots:** cada jogo recebe até 20 screenshots (antes eram 8), também no **Preparar no Aurora** do disco externo.
+- **App pronto para baixar:** cada versão sai nos [Releases do GitHub](https://github.com/Barros42/iXbox360/releases/latest) como `iXbox360-<versão>.zip`, com o iso2god, o exploit e o Bad Avatar HDD dentro. Como abrir o app na primeira vez está nas notas da versão e no README.
+  - O macOS marca tudo o que vem da internet, e com essa marca ele seguraria o iso2god que vem dentro do app. Ao abrir, o app tira a marca do próprio iso2god.
 
 **Mudanças**
 
 - Com a janela estreita, o botão **Desconectar** da aba FTP mostra só o ícone, para os outros botões caberem inteiros.
 - O iso2god, o exploit e o Bad Avatar HDD agora vêm no repositório, em `Dependencias/`: é só clonar e rodar o `./build.sh`. A origem e a licença de cada um estão em `Dependencias/README.md`.
 - O projeto tem um site: [barros42.github.io/iXbox360](https://barros42.github.io/iXbox360/).
+- O `release.sh` monta o `.zip` e as notas de uma versão. Com uma tag `v<versão>`, o workflow **Release** do GitHub Actions roda os testes, compila o app e publica o release sozinho.
+- As capturas de tela do README e do site são tiradas pelo `screenshots.sh`, com o app de verdade.
 
 ## 2.7.0 — 5 de dezembro de 2026
 

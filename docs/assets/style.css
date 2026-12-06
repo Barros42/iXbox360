@@ -137,6 +137,7 @@ pre code { background: none; border: 0; padding: 0; font: inherit; overflow-wrap
 .btn svg { width: 18px; height: 18px; fill: currentColor; }
 .btn-primary { background: var(--green); border-color: var(--green); color: var(--on-green); }
 .btn-primary:hover { background: var(--green-bright); color: var(--on-green); }
+.cta-left { justify-content: flex-start; margin-top: 24px; }
 
 .facts {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px;
@@ -261,7 +262,7 @@ td code { white-space: nowrap; }
 }
 .manual strong { display: block; font-size: 18px; margin-bottom: 4px; }
 .manual span { color: var(--muted); }
-.manual b, .two-col b { color: var(--text); font-weight: 600; }
+.manual b, .two-col b, .build b { color: var(--text); font-weight: 600; }
 
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 56px; }
 .two-col > div > p { color: var(--muted); }
